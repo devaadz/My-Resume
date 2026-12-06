@@ -1,0 +1,52 @@
+# Basic knowledge & internal docs (do not push)
+basicknowlage/
+
+# Old resumes & editable Word files (only active PDFs in assets/file/ are pushed)
+assets/file/old/
+assets/file/word/
+assets/file/*_old.pdf
+*.docx
+~$*.docx
+
+# Legacy / backup / copy code & data files
+assets copy/
+desain-guideline.json
+assets/css/style copy.css
+assets/css/detail.css
+assets/js/script copy.js
+assets/js/detail.js
+assets/data/data copy.json
+assets/data/data-backup.json
+update-data.html
+* copy.*
+*-backup.*
+*.bak
+*.old
+
+# Unused / test images in assets/img root
+assets/img/crop-profile.png
+assets/img/crop-profile-fix.png
+assets/img/DSC01557e-transformed (1).png
+assets/img/logo.png
+assets/img/Picture1.png
+assets/img/profile-test.png
+assets/img/test-1.png
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel
+
+# Archives, logs, OS & Editor
+*.zip
+*.7z
+*.log
+.DS_Store
+Thumbs.db
+.vscode/

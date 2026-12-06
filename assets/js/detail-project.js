@@ -2,59 +2,186 @@
 // GLOBAL STATE
 // ===================================
 let currentLang = 'id';
-let currentTheme = 'light';
+let currentTheme = 'dark';
 let siteData = null;
 let currentProject = null;
+let currentErrorMode = null;
+let lastRelatedBreakpoint = null;
+let hasRunDetailEntrance = false;
+
+// ===================================
+// UTILITIES
+// ===================================
+function escapeHtml(value = '') {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+function normalizeAssetPath(path = '') {
+    return String(path).replace(/^\/+/, '');
+}
+
+function getFallbackImage(label = 'Image Preview') {
+    const safeLabel = escapeHtml(label).slice(0, 42);
+    const isLight = currentTheme === 'light';
+    const styles = window.getComputedStyle ? window.getComputedStyle(document.documentElement) : null;
+    const c1 = styles?.getPropertyValue('--surface').trim() || (isLight ? '#E5E7EB' : '#0D0D0D');
+    const c2 = styles?.getPropertyValue('--elevated').trim() || (isLight ? '#D1D5DB' : '#262626');
+    const fg = styles?.getPropertyValue('--text-bright').trim() || (isLight ? '#111827' : '#EDEDED');
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">
+        <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c1}"/>
+                <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+        </defs>
+        <rect width="1200" height="500" fill="url(#g)"/>
+        <rect x="28" y="28" width="1144" height="444" rx="12" fill="none" stroke="${fg}" stroke-opacity="0.25" stroke-width="2"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${fg}" font-family="JetBrains Mono, monospace, Arial, sans-serif" font-size="26" font-weight="600">${safeLabel}</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
+function setText(id, text) {
+    const el = document.getElementById(id);
+    if (el && text !== undefined && text !== null) {
+        el.textContent = text;
+    }
+}
+
+function clearHeaderSkeletons() {
+    ['projectCategory', 'projectTitle', 'projectShortDesc'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('skeleton-box', 'skeleton-pill', 'skeleton-heading', 'skeleton-text-lg');
+        el.removeAttribute('aria-busy');
+    });
+}
+
+function bindImageSkeleton(imgEl, wrapperSelector, fallbackLabel = '') {
+    if (!imgEl) return;
+    const wrapper = wrapperSelector ? imgEl.closest(wrapperSelector) : imgEl.parentElement;
+
+    const reveal = () => {
+        imgEl.classList.remove('img-loading');
+        imgEl.classList.add('img-loaded');
+        if (wrapper) wrapper.classList.remove('img-skeleton');
+    };
+
+    const handleError = () => {
+        if (fallbackLabel) {
+            imgEl.src = getFallbackImage(fallbackLabel);
+        }
+        reveal();
+    };
+
+    if (imgEl.complete) {
+        if (imgEl.naturalWidth > 0) {
+            reveal();
+        } else {
+            handleError();
+        }
+        return;
+    }
+
+    imgEl.addEventListener('load', reveal, { once: true });
+    imgEl.addEventListener('error', handleError, { once: true });
+}
+
+function setContentSectionsVisible(visible) {
+    const ids = ['projectGallerySection', 'projectDetailsSection', 'relatedProjectsSection', 'ctaSection'];
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('d-none', !visible);
+    });
+}
+
+function getRelatedItemsPerSlide() {
+    if (window.innerWidth >= 992) return 3;
+    if (window.innerWidth >= 768) return 2;
+    return 1;
+}
 
 // ===================================
 // INITIALIZATION
 // ===================================
-document.addEventListener('DOMContentLoaded', async function() {
-    // Load preferences
+document.addEventListener('DOMContentLoaded', async function () {
     currentLang = localStorage.getItem('language') || 'id';
-    currentTheme = localStorage.getItem('theme') || 'light';
-    
-    // Apply theme
+    if (currentLang !== 'en' && currentLang !== 'id') currentLang = 'id';
+
+    currentTheme = localStorage.getItem('theme') || 'dark';
+    if (currentTheme !== 'light' && currentTheme !== 'dark') currentTheme = 'dark';
+
     applyTheme(currentTheme);
-    
-    // Load data
-    await loadData();
-    
-    // Initialize page
-    initializeDetailPage();
-    
-    // Setup event listeners
     setupEventListeners();
+
+    const loaded = await loadData();
+    if (loaded) {
+        initializeDetailPage();
+    }
 });
 
 // ===================================
-// DATA LOADING
+// DATA LOADING (HTTP + file:// SAFE)
 // ===================================
 async function loadData() {
+    if (window.location.protocol === 'file:' && window.SITE_DATA) {
+        siteData = window.SITE_DATA;
+        return true;
+    }
+
     try {
         const response = await fetch('assets/data/data.json');
-        if (!response.ok) throw new Error('Failed to load data');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         siteData = await response.json();
         return true;
     } catch (error) {
+        if (window.SITE_DATA) {
+            siteData = window.SITE_DATA;
+            return true;
+        }
         console.error('Error loading data:', error);
-        showErrorMessage();
+        showErrorState('load_error');
         return false;
     }
 }
 
-function showErrorMessage() {
-    const container = document.querySelector('.project-header-section .container');
-    if (container) {
-        container.innerHTML = `
-            <div class="alert alert-danger text-center" role="alert">
-                <i class="fas fa-exclamation-triangle me-2"></i>
-                <strong>Error:</strong> Gagal memuat data proyek. Silakan refresh halaman atau kembali ke beranda.
-                <div class="mt-3">
-                    <a href="index.html" class="btn btn-primary">Kembali ke Beranda</a>
-                </div>
-            </div>
-        `;
+function showErrorState(mode) {
+    clearHeaderSkeletons();
+    currentErrorMode = mode;
+    setContentSectionsVisible(false);
+
+    const headerContent = document.getElementById('projectHeaderContent');
+    const errorState = document.getElementById('projectErrorState');
+    if (headerContent) headerContent.classList.add('d-none');
+    if (errorState) errorState.classList.remove('d-none');
+
+    const texts = siteData?.texts?.[currentLang] || siteData?.texts?.id;
+    const detail = texts?.detail || {};
+
+    const errorIcon = document.getElementById('projectErrorIcon');
+    const errorAction = document.getElementById('projectErrorAction');
+    const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+
+    if (mode === 'load_error') {
+        if (errorIcon) errorIcon.className = 'fas fa-triangle-exclamation';
+        if (errorAction) errorAction.href = 'index.html';
+        setText('projectErrorTitle', detail.error_title || (currentLang === 'id' ? 'Gagal Memuat Data Proyek' : 'Failed to Load Project Data'));
+        setText('projectErrorDesc', detail.error_desc || (currentLang === 'id' ? 'Data proyek tidak dapat dimuat. Silakan muat ulang halaman atau kembali ke beranda.' : 'Unable to retrieve project records. Please refresh the page or return home.'));
+        setText('projectErrorBtn', detail.back_home || (currentLang === 'id' ? 'Kembali ke Beranda' : 'Back to Home'));
+        if (breadcrumbCurrent) breadcrumbCurrent.textContent = 'Error';
+    } else {
+        if (errorIcon) errorIcon.className = 'fas fa-folder-open';
+        if (errorAction) errorAction.href = 'index.html#projects';
+        setText('projectErrorTitle', detail.not_found || (currentLang === 'id' ? 'Proyek Tidak Ditemukan' : 'Project Not Found'));
+        setText('projectErrorDesc', detail.not_found_desc || (currentLang === 'id' ? 'Maaf, proyek yang Anda cari tidak tersedia atau telah dihapus.' : 'Sorry, the project you are looking for is not available or has been removed.'));
+        setText('projectErrorBtn', detail.back || (currentLang === 'id' ? 'Kembali ke Proyek' : 'Back to Projects'));
+        if (breadcrumbCurrent) breadcrumbCurrent.textContent = detail.not_found || (currentLang === 'id' ? 'Tidak Ditemukan' : 'Not Found');
     }
 }
 
@@ -62,64 +189,56 @@ function showErrorMessage() {
 // PAGE INITIALIZATION
 // ===================================
 function initializeDetailPage() {
-    if (!siteData) return;
-    
-    // Get project ID from URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const projectId = parseInt(urlParams.get('id'));
-    
-    if (!projectId) {
-        showProjectNotFound();
+    if (!siteData) {
+        showErrorState('load_error');
         return;
     }
-    
-    // Find project
-    currentProject = siteData.projects.find(p => p.id === projectId);
-    
-    if (!currentProject) {
-        showProjectNotFound();
-        return;
-    }
-    
-    // Load all sections
-    const texts = siteData.texts[currentLang];
+
+    document.documentElement.lang = currentLang;
+    const texts = siteData.texts?.[currentLang] || siteData.texts?.id;
+    if (!texts) return;
+
     loadNavbar(texts);
+    loadFooter(texts);
+    updateLanguageDisplay();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectId = parseInt(urlParams.get('id'), 10);
+
+    if (!projectId || Number.isNaN(projectId)) {
+        loadBreadcrumb(texts);
+        showErrorState('not_found');
+        return;
+    }
+
+    currentProject = (siteData.projects || []).find(p => p.id === projectId);
+
+    if (!currentProject) {
+        loadBreadcrumb(texts);
+        showErrorState('not_found');
+        return;
+    }
+
+    currentErrorMode = null;
+    const headerContent = document.getElementById('projectHeaderContent');
+    const errorState = document.getElementById('projectErrorState');
+    if (headerContent) headerContent.classList.remove('d-none');
+    if (errorState) errorState.classList.add('d-none');
+
+    setContentSectionsVisible(true);
     loadBreadcrumb(texts);
-    loadProjectHeader();
-    loadProjectGallery();
+    loadProjectHeader(texts);
+    loadProjectGallery(texts);
     loadProjectDetails(texts);
     loadRelatedProjects(texts);
     loadCTA(texts);
-    loadFooter(texts);
-    
-    // Update language display
-    updateLanguageDisplay();
-}
 
-function showProjectNotFound() {
-    const container = document.querySelector('.project-header-section .container');
-    const notFoundText = currentLang === 'id' 
-        ? {
-            title: 'Proyek Tidak Ditemukan',
-            desc: 'Maaf, proyek yang Anda cari tidak tersedia atau telah dihapus.',
-            button: 'Kembali ke Proyek'
-        }
-        : {
-            title: 'Project Not Found',
-            desc: 'Sorry, the project you are looking for is not available or has been removed.',
-            button: 'Back to Projects'
-        };
-    
-    container.innerHTML = `
-        <div class="text-center py-5">
-            <i class="fas fa-folder-open" style="font-size: 5rem; color: var(--text-secondary); opacity: 0.5;"></i>
-            <h2 class="mt-4">${notFoundText.title}</h2>
-            <p class="text-muted mb-4">${notFoundText.desc}</p>
-            <a href="index.html#projects" class="btn btn-primary rounded-pill px-4">
-                <i class="fas fa-arrow-left me-2"></i>${notFoundText.button}
-            </a>
-        </div>
-    `;
+    if (!hasRunDetailEntrance) {
+        hasRunDetailEntrance = true;
+        window.PortfolioAnim?.animateDetailEntrance();
+    } else {
+        window.PortfolioAnim?.refresh();
+    }
 }
 
 // ===================================
@@ -127,127 +246,188 @@ function showProjectNotFound() {
 // ===================================
 function loadNavbar(texts) {
     const navMenu = document.getElementById('navMenu');
-    const navItems = texts.navbar;
-    const sections = ['home', 'about', 'projects', 'contact'];
-    
+    if (!navMenu) return;
+
+    const navItems = texts.navbar || [];
+    const sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
+
     navMenu.innerHTML = '';
-    
+
     navItems.forEach((item, index) => {
+        const sectionId = sections[index] || 'home';
         const li = document.createElement('li');
         li.className = 'nav-item';
-        li.innerHTML = `
-            <a class="nav-link" href="index.html#${sections[index]}">${item}</a>
-        `;
+
+        const a = document.createElement('a');
+        a.className = `nav-link ${sectionId === 'projects' ? 'active' : ''}`.trim();
+        a.href = `index.html#${sectionId}`;
+        a.dataset.testid = `nav-link-${sectionId}`;
+        a.textContent = item;
+
+        li.appendChild(a);
         navMenu.appendChild(li);
     });
 }
 
 // ===================================
-// BREADCRUMB
+// BREADCRUMB & HEADER
 // ===================================
 function loadBreadcrumb(texts) {
-    const breadcrumbHome = document.getElementById('breadcrumbHome');
-    const breadcrumbProjects = document.getElementById('breadcrumbProjects');
-    const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
-    
-    if (breadcrumbHome) {
-        breadcrumbHome.textContent = texts.navbar[0]; // Home
-    }
-    if (breadcrumbProjects) {
-        breadcrumbProjects.textContent = texts.navbar[2]; // Projects
-    }
-    if (breadcrumbCurrent && currentProject) {
-        breadcrumbCurrent.textContent = currentProject.title[currentLang];
+    const nav = texts.navbar || [];
+    setText('breadcrumbHome', nav[0] || (currentLang === 'id' ? 'Beranda' : 'Home'));
+    setText('breadcrumbProjects', nav[3] || nav[2] || (currentLang === 'id' ? 'Proyek' : 'Projects'));
+    if (currentProject) {
+        setText('breadcrumbCurrent', currentProject.title?.[currentLang] || currentProject.title?.id || 'Detail');
     }
 }
 
-// ===================================
-// PROJECT HEADER
-// ===================================
-function loadProjectHeader() {
-    document.getElementById('pageTitle').textContent = 
-        `${currentProject.title[currentLang]} - Deva Adzny`;
-    document.getElementById('projectCategory').textContent = currentProject.category;
-    document.getElementById('projectTitle').textContent = currentProject.title[currentLang];
-    document.getElementById('projectShortDesc').textContent = 
-        currentProject.short_description[currentLang];
-    
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-        backBtn.textContent = currentLang === 'id' ? 'Kembali ke Proyek' : 'Back to Projects';
-    }
+function loadProjectHeader(texts) {
+    clearHeaderSkeletons();
+    const title = currentProject.title?.[currentLang] || currentProject.title?.id || '';
+    const shortDesc = currentProject.short_description?.[currentLang] || currentProject.short_description?.id || '';
+
+    setText('pageTitle', `${title} - Deva Adzny`);
+    setText('projectCategory', currentProject.category);
+    setText('projectTitle', title);
+    setText('projectShortDesc', shortDesc);
+    setText('backBtn', texts.detail?.back || (currentLang === 'id' ? 'Kembali ke Proyek' : 'Back to Projects'));
 }
 
 // ===================================
-// PROJECT GALLERY
+// PROJECT GALLERY & LIGHTBOX
 // ===================================
-function loadProjectGallery() {
+function openLightbox(src, title, index, total) {
+    const modalEl = document.getElementById('imageLightboxModal');
+    const imgEl = document.getElementById('lightboxImage');
+    const titleEl = document.getElementById('lightboxModalTitle');
+    const captionEl = document.getElementById('lightboxCaption');
+
+    if (!modalEl || !imgEl) return;
+
+    const modalBody = imgEl.closest('.modal-body');
+    if (modalBody) modalBody.classList.add('img-skeleton');
+    imgEl.classList.remove('img-loaded');
+    imgEl.classList.add('img-loading');
+
+    const revealLightbox = () => {
+        imgEl.classList.remove('img-loading');
+        imgEl.classList.add('img-loaded');
+        if (modalBody) modalBody.classList.remove('img-skeleton');
+    };
+
+    imgEl.onload = revealLightbox;
+    imgEl.onerror = () => {
+        imgEl.src = getFallbackImage(title);
+        revealLightbox();
+    };
+
+    imgEl.src = src;
+    imgEl.alt = `${title} - ${index + 1}`;
+    if (imgEl.complete && imgEl.naturalWidth > 0) {
+        revealLightbox();
+    }
+
+    if (titleEl) titleEl.textContent = title;
+    if (captionEl) captionEl.textContent = `${index + 1} / ${total}`;
+
+    if (window.bootstrap?.Modal) {
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+}
+
+function loadProjectGallery(texts) {
     const container = document.getElementById('projectCarouselContainer');
-    const images = currentProject.images;
-    
-    if (!images || images.length === 0) {
+    const galleryHint = document.getElementById('galleryHint');
+    if (!container) return;
+    container.removeAttribute('aria-busy');
+
+    const existingCarousel = document.getElementById('projectCarousel');
+    if (existingCarousel && window.bootstrap?.Carousel) {
+        bootstrap.Carousel.getInstance(existingCarousel)?.dispose();
+    }
+
+    const images = Array.isArray(currentProject.images) ? currentProject.images : [];
+    const title = currentProject.title?.[currentLang] || currentProject.title?.id || 'Project';
+
+    if (images.length === 0) {
+        const emptyText = currentLang === 'id'
+            ? 'Tidak ada gambar tersedia untuk proyek ini.'
+            : 'No images available for this project.';
+        if (galleryHint) galleryHint.classList.add('d-none');
         container.innerHTML = `
-            <div class="text-center text-muted p-5">
-                <i class="fas fa-image" style="font-size: 3rem;"></i>
-                <p class="mt-3">Tidak ada gambar tersedia untuk proyek ini.</p>
+            <div class="detail-error-card">
+                <i class="fas fa-image"></i>
+                <p class="mb-0 text-soft">${escapeHtml(emptyText)}</p>
             </div>
         `;
         return;
     }
-    
+
+    if (galleryHint) {
+        setText('galleryHintText', texts.detail?.click_zoom || (currentLang === 'id' ? 'Klik gambar untuk memperbesar resolusi penuh' : 'Click image to inspect full resolution'));
+        galleryHint.classList.remove('d-none');
+    }
+
     let indicators = '';
     let items = '';
-    
+
     images.forEach((img, index) => {
         const activeClass = index === 0 ? 'active' : '';
         const ariaCurrent = index === 0 ? 'aria-current="true"' : '';
-        
+        const normalizedImg = normalizeAssetPath(img);
+
         indicators += `
-            <button type="button" 
-                    data-bs-target="#projectCarousel" 
-                    data-bs-slide-to="${index}" 
-                    class="${activeClass}" 
+            <button type="button"
+                    data-bs-target="#projectCarousel"
+                    data-bs-slide-to="${index}"
+                    class="${activeClass}"
                     ${ariaCurrent}
                     aria-label="Slide ${index + 1}">
             </button>
         `;
-        
+
         items += `
-            <div class="carousel-item ${activeClass}">
-                <img src="${img}" 
-                     class="d-block w-100" 
-                      style="height: 100%;"
-                     alt="${currentProject.title[currentLang]} - Image ${index + 1}"
-                     onerror="this.src='https://via.placeholder.com/1200x500/3B82F6/ffffff?text=Image+Not+Found'">
+            <div class="carousel-item img-skeleton ${activeClass}">
+                <img src="${escapeHtml(normalizedImg)}"
+                     class="d-block w-100 img-loading"
+                     data-slide-index="${index}"
+                     alt="${escapeHtml(title)} - Image ${index + 1}">
             </div>
         `;
     });
-    
-    const carouselHTML = `
-        <div id="projectCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    container.innerHTML = `
+        <div id="projectCarousel" class="carousel slide">
             ${images.length > 1 ? `<div class="carousel-indicators">${indicators}</div>` : ''}
             <div class="carousel-inner">
                 ${items}
             </div>
             ${images.length > 1 ? `
-                <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev" aria-label="Previous slide">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
                     <span class="visually-hidden">Previous</span>
                 </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <button class="carousel-control-next" type="button" data-bs-target="#projectCarousel" data-bs-slide="next" aria-label="Next slide">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
                     <span class="visually-hidden">Next</span>
                 </button>
             ` : ''}
         </div>
     `;
-    
-    container.innerHTML = carouselHTML;
-    
-    // Initialize carousel
-    if (images.length > 1) {
-        new bootstrap.Carousel(document.getElementById('projectCarousel'), {
-            interval: 3000,
+
+    container.querySelectorAll('img').forEach(imgEl => {
+        bindImageSkeleton(imgEl, '.carousel-item', title);
+
+        imgEl.addEventListener('click', function () {
+            const idx = parseInt(this.dataset.slideIndex || '0', 10);
+            openLightbox(this.currentSrc || this.src, title, idx, images.length);
+        });
+    });
+
+    const newCarouselEl = document.getElementById('projectCarousel');
+    if (newCarouselEl && images.length > 1 && window.bootstrap?.Carousel) {
+        new bootstrap.Carousel(newCarouselEl, {
+            interval: 4500,
             wrap: true,
             ride: 'carousel'
         });
@@ -258,30 +438,59 @@ function loadProjectGallery() {
 // PROJECT DETAILS
 // ===================================
 function loadProjectDetails(texts) {
-    // Update labels
-    document.getElementById('overviewTitle').textContent = texts.detail.overview;
-    document.getElementById('problemLabel').textContent = texts.detail.problem;
-    document.getElementById('solutionLabel').textContent = texts.detail.solution;
-    document.getElementById('toolsUsedLabel').textContent = texts.detail.tools;
-    
-    // Update content
-    document.getElementById('projectProblem').textContent = currentProject.problem[currentLang];
-    document.getElementById('projectSolution').textContent = currentProject.solution[currentLang];
-    
-    // Load tools
+    const detail = texts.detail || {};
+    setText('overviewEyebrow', currentLang === 'id' ? 'Studi Kasus' : 'Case Study');
+    setText('overviewTitle', detail.overview);
+    setText('problemLabel', detail.problem);
+    setText('solutionLabel', detail.solution);
+    setText('toolsUsedLabel', detail.tools);
+
+    setText('projectProblem', currentProject.problem?.[currentLang] || currentProject.problem?.id || '');
+    setText('projectSolution', currentProject.solution?.[currentLang] || currentProject.solution?.id || '');
+    document.getElementById('projectProblem')?.removeAttribute('aria-busy');
+    document.getElementById('projectSolution')?.removeAttribute('aria-busy');
+
+    const purposeSection = document.getElementById('projectPurposeSection');
+    if (purposeSection) {
+        const purposeText = currentProject.purpose?.[currentLang] || currentProject.purpose?.id;
+        if (purposeText) {
+            setText('purposeLabel', currentLang === 'id' ? 'Tujuan' : 'Purpose');
+            setText('projectPurpose', purposeText);
+            purposeSection.classList.remove('d-none');
+        } else {
+            purposeSection.classList.add('d-none');
+        }
+    }
+
+    const featuresSection = document.getElementById('projectFeaturesSection');
+    const featuresList = document.getElementById('projectFeatures');
+    if (featuresSection && featuresList) {
+        const features = Array.isArray(currentProject.features) ? currentProject.features : [];
+        if (features.length > 0) {
+            setText('featuresLabel', currentLang === 'id' ? 'Fitur Utama' : 'Key Features');
+            featuresList.innerHTML = '';
+            features.forEach(feat => {
+                const li = document.createElement('li');
+                li.textContent = feat;
+                featuresList.appendChild(li);
+            });
+            featuresSection.classList.remove('d-none');
+        } else {
+            featuresSection.classList.add('d-none');
+        }
+    }
+
     loadTools();
-    
-    // Load project info
     loadProjectInfo(texts);
 }
 
 function loadTools() {
     const toolsContainer = document.getElementById('projectTools');
     if (!toolsContainer) return;
-    
+
+    toolsContainer.removeAttribute('aria-busy');
     toolsContainer.innerHTML = '';
-    
-    currentProject.tools.forEach(tool => {
+    (currentProject.tools || []).forEach(tool => {
         const toolItem = document.createElement('div');
         toolItem.className = 'tool-item';
         toolItem.textContent = tool;
@@ -290,111 +499,120 @@ function loadTools() {
 }
 
 function loadProjectInfo(texts) {
-    const projectInfoTitle = document.getElementById('projectInfoTitle');
-    const categoryLabel = document.getElementById('categoryLabel');
-    const statusLabel = document.getElementById('statusLabel');
-    const projectCategoryInfo = document.getElementById('projectCategoryInfo');
-    const projectStatus = document.getElementById('projectStatus');
-    
-    if (projectInfoTitle) {
-        projectInfoTitle.textContent = currentLang === 'id' ? 'Informasi Proyek' : 'Project Info';
-    }
-    if (categoryLabel) {
-        categoryLabel.textContent = currentLang === 'id' ? 'Kategori:' : 'Category:';
-    }
-    if (statusLabel) {
-        statusLabel.textContent = 'Status:';
-    }
-    if (projectCategoryInfo) {
-        projectCategoryInfo.textContent = currentProject.category;
-    }
-    if (projectStatus) {
-        projectStatus.textContent = currentLang === 'id' ? 'Selesai' : 'Completed';
-    }
+    const detail = texts.detail || {};
+    setText('projectInfoTitle', currentLang === 'id' ? 'Informasi Proyek' : 'Project Info');
+    setText('categoryLabel', currentLang === 'id' ? 'Kategori' : 'Category');
+    setText('statusLabel', 'Status');
+    setText('imagesCountLabel', detail.images_count || (currentLang === 'id' ? 'Tangkapan Layar' : 'Screenshots'));
+    setText('projectIdLabel', detail.project_id || (currentLang === 'id' ? 'ID Proyek' : 'Project ID'));
+
+    setText('projectCategoryInfo', currentProject.category);
+    setText('projectStatus', currentLang === 'id' ? 'Selesai / Produksi' : 'Completed / Live');
+    const imgCount = Array.isArray(currentProject.images) ? currentProject.images.length : 0;
+    setText('projectImagesCount', `${imgCount}`);
+    setText('projectIdInfo', `#${String(currentProject.id).padStart(2, '0')}`);
 }
 
 // ===================================
-// RELATED PROJECTS
+// RELATED PROJECTS (RESPONSIVE SLIDES)
 // ===================================
 function loadRelatedProjects(texts) {
-    const relatedTitle = document.getElementById('relatedTitle');
-    if (relatedTitle) {
-        relatedTitle.textContent = texts.detail.related;
+    if (!currentProject || !siteData) return;
+
+    setText('relatedEyebrow', currentLang === 'id' ? 'Karya Lainnya' : 'Selected Works');
+    setText('relatedTitle', texts.detail?.related || (currentLang === 'id' ? 'Proyek Terkait' : 'Related Projects'));
+
+    const carouselElement = document.getElementById('relatedProjectsCarousel');
+    if (carouselElement && window.bootstrap?.Carousel) {
+        bootstrap.Carousel.getInstance(carouselElement)?.dispose();
     }
-    
-    // Get related projects (same category, different ID)
-    let relatedProjects = siteData.projects.filter(p => 
-        p.id !== currentProject.id && p.category === currentProject.category
+
+    let relatedProjects = (siteData.projects || []).filter(
+        p => p.id !== currentProject.id && p.category === currentProject.category
     );
-    
-    // If not enough, add random projects
+
     if (relatedProjects.length < 3) {
-        const otherProjects = siteData.projects.filter(p => 
-            p.id !== currentProject.id && p.category !== currentProject.category
+        const otherProjects = (siteData.projects || []).filter(
+            p => p.id !== currentProject.id && p.category !== currentProject.category
         );
         relatedProjects = [...relatedProjects, ...otherProjects].slice(0, 6);
+    } else {
+        relatedProjects = relatedProjects.slice(0, 6);
     }
-    
+
     const innerContainer = document.getElementById('relatedProjectsInner');
+    const prevBtn = document.getElementById('relatedPrevBtn');
+    const nextBtn = document.getElementById('relatedNextBtn');
     if (!innerContainer) return;
-    
+
     innerContainer.innerHTML = '';
-    
+
     if (relatedProjects.length === 0) {
+        const emptyText = currentLang === 'id' ? 'Tidak ada proyek terkait.' : 'No related projects.';
         innerContainer.innerHTML = `
             <div class="carousel-item active">
-                <div class="text-center text-muted p-5">
-                    <p>Tidak ada proyek terkait.</p>
-                </div>
+                <div class="text-center text-muted p-5"><p class="mb-0">${escapeHtml(emptyText)}</p></div>
             </div>
         `;
+        if (prevBtn) prevBtn.classList.add('d-none');
+        if (nextBtn) nextBtn.classList.add('d-none');
         return;
     }
-    
-    // Create carousel items (3 projects per slide)
-    const itemsPerSlide = 3;
+
+    const itemsPerSlide = getRelatedItemsPerSlide();
+    lastRelatedBreakpoint = itemsPerSlide;
+
+    const hasMultipleSlides = relatedProjects.length > itemsPerSlide;
+    if (prevBtn) prevBtn.classList.toggle('d-none', !hasMultipleSlides);
+    if (nextBtn) nextBtn.classList.toggle('d-none', !hasMultipleSlides);
+
+    const colClass = itemsPerSlide === 3 ? 'col-lg-4 col-md-6' : itemsPerSlide === 2 ? 'col-md-6' : 'col-12';
+
     for (let i = 0; i < relatedProjects.length; i += itemsPerSlide) {
         const slideProjects = relatedProjects.slice(i, i + itemsPerSlide);
         const isActive = i === 0 ? 'active' : '';
-        
-        let slideHTML = `
-            <div class="carousel-item ${isActive}">
-                <div class="row g-4">
-        `;
-        
+
+        const itemDiv = document.createElement('div');
+        itemDiv.className = `carousel-item ${isActive}`;
+
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'row g-4';
+
         slideProjects.forEach(project => {
-            slideHTML += `
-                <div class="col-md-4">
-                    <a href="detail-project.html?id=${project.id}" class="related-project-card">
-                        <img src="${project.images[0]}" 
-                            
-                             style= "height: auto !important;"
-                             class="related-project-image" 
-                             alt="${project.title[currentLang]}"
-                             onerror="this.src='https://via.placeholder.com/400x200/3B82F6/ffffff?text=${encodeURIComponent(project.title[currentLang])}'">
-                        <div class="related-project-body">
-                            <span class="related-project-category">${project.category}</span>
-                            <h6 class="related-project-title">${project.title[currentLang]}</h6>
-                            <p class="related-project-desc">${project.short_description[currentLang]}</p>
-                        </div>
-                    </a>
-                </div>
+            const pTitle = project.title?.[currentLang] || project.title?.id || '';
+            const pDesc = project.short_description?.[currentLang] || project.short_description?.id || '';
+            const pImg = project.images?.[0] ? normalizeAssetPath(project.images[0]) : getFallbackImage(pTitle);
+
+            const col = document.createElement('div');
+            col.className = colClass;
+            col.innerHTML = `
+                <a href="detail-project.html?id=${encodeURIComponent(project.id)}" class="related-project-card">
+                    <div class="related-project-media img-skeleton">
+                        <img src="${escapeHtml(pImg)}" class="related-project-image img-loading" alt="${escapeHtml(pTitle)}" loading="lazy">
+                    </div>
+                    <div class="related-project-body">
+                        <span class="related-project-category">${escapeHtml(project.category)}</span>
+                        <h6 class="related-project-title">${escapeHtml(pTitle)}</h6>
+                        <p class="related-project-desc">${escapeHtml(pDesc)}</p>
+                    </div>
+                </a>
             `;
+
+            const imgEl = col.querySelector('.related-project-image');
+            if (imgEl) {
+                bindImageSkeleton(imgEl, '.related-project-media', pTitle);
+            }
+
+            rowDiv.appendChild(col);
         });
-        
-        slideHTML += `
-                </div>
-            </div>
-        `;
-        
-        innerContainer.innerHTML += slideHTML;
+
+        itemDiv.appendChild(rowDiv);
+        innerContainer.appendChild(itemDiv);
     }
-    
-    // Initialize carousel
-    const carouselElement = document.getElementById('relatedProjectsCarousel');
-    if (carouselElement && relatedProjects.length > itemsPerSlide) {
+
+    if (carouselElement && hasMultipleSlides && window.bootstrap?.Carousel) {
         new bootstrap.Carousel(carouselElement, {
-            interval: 5000,
+            interval: 5500,
             wrap: true,
             ride: 'carousel'
         });
@@ -402,61 +620,54 @@ function loadRelatedProjects(texts) {
 }
 
 // ===================================
-// CTA SECTION
+// CTA & FOOTER
 // ===================================
 function loadCTA(texts) {
-    const ctaTitle = document.getElementById('ctaTitle');
-    const ctaDescription = document.getElementById('ctaDescription');
-    const ctaButton = document.getElementById('ctaButton');
-    
-    if (ctaTitle) {
-        ctaTitle.textContent = texts.detail.collab_title;
-    }
-    if (ctaDescription) {
-        ctaDescription.textContent = currentLang === 'id'
-            ? 'Mari wujudkan proyek digital Anda bersama saya. Hubungi sekarang untuk diskusi lebih lanjut.'
-            : "Let's bring your digital project to life together. Contact me now for further discussion.";
-    }
-    if (ctaButton) {
-        ctaButton.textContent = currentLang === 'id' ? 'Hubungi Saya' : 'Contact Me';
-    }
+    const detail = texts.detail || {};
+    setText('ctaTitle', detail.collab_title);
+    setText(
+        'ctaDescription',
+        detail.collab_desc || (currentLang === 'id'
+            ? 'Mari wujudkan sistem digital yang cepat dan andal bersama saya. Hubungi sekarang untuk diskusi lebih lanjut.'
+            : "Let's build fast, reliable software together. Reach out to discuss engineering roles or system architecture.")
+    );
+    setText('ctaButton', currentLang === 'id' ? 'Hubungi Saya' : 'Contact Me');
 }
 
-// ===================================
-// FOOTER
-// ===================================
 function loadFooter(texts) {
-    const footerText = document.getElementById('footerText');
-    if (footerText) {
-        footerText.textContent = texts.footer;
-    }
+    setText('footerText', texts.footer);
 }
 
 // ===================================
-// THEME TOGGLE
+// THEME & LANGUAGE TOGGLES
 // ===================================
-window.toggleTheme = function() {
+window.toggleTheme = function () {
     currentTheme = currentTheme === 'light' ? 'dark' : 'light';
     localStorage.setItem('theme', currentTheme);
     applyTheme(currentTheme);
-}
+};
 
 function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-bs-theme', theme);
     const icon = document.getElementById('themeIcon');
     if (icon) {
         icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
     }
 }
 
-// ===================================
-// LANGUAGE TOGGLE
-// ===================================
-window.toggleLanguage = function() {
+window.toggleLanguage = function () {
     currentLang = currentLang === 'id' ? 'en' : 'id';
     localStorage.setItem('language', currentLang);
+
+    if (!siteData) {
+        updateLanguageDisplay();
+        showErrorState(currentErrorMode || 'load_error');
+        return;
+    }
+
     initializeDetailPage();
-}
+};
 
 function updateLanguageDisplay() {
     const langText = document.getElementById('langText');
@@ -469,36 +680,55 @@ function updateLanguageDisplay() {
 // EVENT LISTENERS
 // ===================================
 function setupEventListeners() {
-    // Navbar scroll effect
-    window.addEventListener('scroll', handleNavbarScroll);
-    
-    // Back to top button
-    window.addEventListener('scroll', handleBackToTopButton);
+    window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+    window.addEventListener('scroll', handleBackToTopButton, { passive: true });
+    window.addEventListener('resize', handleResize);
+
+    const lightboxModal = document.getElementById('imageLightboxModal');
+    if (lightboxModal) {
+        lightboxModal.addEventListener('show.bs.modal', () => {
+            window.PortfolioAnim?.stopScroll();
+        });
+        lightboxModal.addEventListener('hidden.bs.modal', () => {
+            window.PortfolioAnim?.startScroll();
+        });
+    }
+
+    handleNavbarScroll();
+}
+
+let resizeTimer = null;
+function handleResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+        if (!currentProject || !siteData) return;
+        const bp = getRelatedItemsPerSlide();
+        if (bp !== lastRelatedBreakpoint) {
+            const texts = siteData.texts?.[currentLang] || siteData.texts?.id;
+            if (texts) loadRelatedProjects(texts);
+        }
+    }, 150);
 }
 
 function handleNavbarScroll() {
     const navbar = document.getElementById('mainNav');
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
+    if (!navbar) return;
+    navbar.classList.toggle('scrolled', window.scrollY > 36);
 }
 
 function handleBackToTopButton() {
     const backToTopBtn = document.getElementById('backToTopBtn');
-    if (backToTopBtn) {
-        if (window.scrollY > 300) {
-            backToTopBtn.classList.add('show');
-        } else {
-            backToTopBtn.classList.remove('show');
-        }
-    }
+    if (!backToTopBtn) return;
+    backToTopBtn.classList.toggle('show', window.scrollY > 300);
 }
 
-window.scrollToTop = function() {
+window.scrollToTop = function () {
+    if (window.PortfolioAnim?.scrollTo) {
+        window.PortfolioAnim.scrollTo(0);
+        return;
+    }
     window.scrollTo({
         top: 0,
         behavior: 'smooth'
     });
-}
+};

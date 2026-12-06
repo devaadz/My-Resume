@@ -1,50 +1,64 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="pageTitle">Detail Proyek - Deva Adzny</title>
-    
+    <script>
+        (function () {
+            document.documentElement.classList.add('js-ready');
+            var savedTheme = localStorage.getItem('theme') || 'dark';
+            var theme = savedTheme === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
+    </script>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/detail-project.css">
 </head>
 <body>
 
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">
-                <i class="fas fa-code me-2"></i>Deva Adzny
+        <div class="container container-xl">
+            <a class="navbar-brand" href="index.html" data-testid="nav-brand">
+                <span class="luxury-dot" aria-hidden="true"></span>
+                <span>Deva Adzny</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" data-testid="mobile-menu-toggler">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center" id="navMenu">
-                    <!-- Navigation will be loaded by JS -->
+                <ul class="navbar-nav ms-auto align-items-lg-center" id="navMenu">
+                    <li class="nav-item"><a class="nav-link" href="index.html#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#skills">Keahlian</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html#projects">Proyek</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#experience">Pengalaman</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Kontak</a></li>
                 </ul>
-                <button class="theme-toggle-btn ms-3" onclick="toggleTheme()" title="Toggle Theme">
-                    <i id="themeIcon" class="fas fa-moon"></i>
-                </button>
-                <button class="btn btn-outline-primary btn-sm rounded-pill ms-3" onclick="toggleLanguage()">
-                    <i class="fas fa-globe me-1"></i><span id="langText">EN</span>
-                </button>
+                <div class="nav-actions ms-lg-3">
+                    <button class="icon-button" type="button" onclick="toggleTheme()" title="Toggle Theme" aria-label="Toggle Theme" data-testid="theme-toggle-button">
+                        <i id="themeIcon" class="fas fa-sun"></i>
+                    </button>
+                    <button class="language-button" type="button" onclick="toggleLanguage()" aria-label="Toggle Language" data-testid="language-toggle-button">
+                        <i class="fas fa-globe"></i>
+                        <span class="lang-label" id="langText">EN</span>
+                    </button>
+                </div>
             </div>
         </div>
     </nav>
 
     <!-- Breadcrumb Section -->
     <section class="breadcrumb-section">
-        <div class="container">
+        <div class="container container-xl">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item">
-                        <a href="index.html">
-                            <i class="fas fa-home me-1"></i>
-                            <span id="breadcrumbHome">Beranda</span>
-                        </a>
+                        <a href="index.html" id="breadcrumbHome">Beranda</a>
                     </li>
                     <li class="breadcrumb-item">
                         <a href="index.html#projects" id="breadcrumbProjects">Proyek</a>
@@ -57,70 +71,115 @@
 
     <!-- Project Header -->
     <section class="project-header-section">
-        <div class="container">
-            <div class="row align-items-center">
+        <div class="container container-xl">
+            <div class="row align-items-end g-4" id="projectHeaderContent">
                 <div class="col-lg-8">
-                    <div class="project-category-badge mb-3" id="projectCategory">
-                        Web Development
-                    </div>
-                    <h1 class="project-title mb-3" id="projectTitle">Loading Project...</h1>
-                    <p class="project-short-desc" id="projectShortDesc">Loading description...</p>
+                    <div class="detail-category-badge skeleton-box skeleton-pill mb-3" id="projectCategory" aria-busy="true">&nbsp;</div>
+                    <h1 class="project-title skeleton-box skeleton-heading mb-3" id="projectTitle" aria-busy="true">&nbsp;</h1>
+                    <p class="project-short-desc skeleton-box skeleton-text-lg" id="projectShortDesc" aria-busy="true">&nbsp;</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    <a href="index.html#projects" class="btn btn-outline-primary rounded-pill">
-                        <i class="fas fa-arrow-left me-2"></i>
+                    <a href="index.html#projects" class="btn btn-quiet detail-back-btn">
+                        <i class="fas fa-arrow-left"></i>
                         <span id="backBtn">Kembali ke Proyek</span>
                     </a>
                 </div>
+            </div>
+
+            <!-- Dedicated Non-Destructive Error / Not Found State -->
+            <div class="detail-error-card d-none" id="projectErrorState">
+                <i class="fas fa-folder-open" id="projectErrorIcon"></i>
+                <h2 class="mb-2" id="projectErrorTitle">Proyek Tidak Ditemukan</h2>
+                <p class="text-soft mb-4" id="projectErrorDesc">
+                    Maaf, proyek yang Anda cari tidak tersedia atau telah dihapus.
+                </p>
+                <a href="index.html#projects" class="btn btn-accent detail-pill-btn" id="projectErrorAction">
+                    <i class="fas fa-arrow-left"></i>
+                    <span id="projectErrorBtn">Kembali ke Proyek</span>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Project Gallery -->
-    <section class="project-gallery-section">
-        <div class="container">
-            <div id="projectCarouselContainer">
-                <div class="text-center p-5">
-                    <div class="spinner-border text-primary" role="status">
-                        <span class="visually-hidden">Loading...</span>
+    <section class="project-gallery-section" id="projectGallerySection">
+        <div class="container container-xl">
+            <div id="projectCarouselContainer" aria-busy="true">
+                <div class="detail-gallery-skeleton" aria-hidden="true">
+                    <div class="skeleton-box detail-gallery-skeleton-frame"></div>
+                    <div class="detail-gallery-skeleton-dots">
+                        <span class="skeleton-box"></span>
+                        <span class="skeleton-box"></span>
+                        <span class="skeleton-box"></span>
                     </div>
-                    <p class="mt-3 text-muted">Memuat gambar...</p>
                 </div>
             </div>
+            <p class="gallery-hint d-none" id="galleryHint">
+                <i class="fas fa-magnifying-glass-plus me-1"></i>
+                <span id="galleryHintText">Klik gambar untuk memperbesar resolusi penuh</span>
+            </p>
         </div>
     </section>
 
     <!-- Project Details -->
-    <section class="project-details-section">
-        <div class="container">
+    <section class="project-details-section" id="projectDetailsSection">
+        <div class="container container-xl">
             <div class="row g-4">
                 <!-- Main Content -->
                 <div class="col-lg-8">
                     <div class="detail-card">
-                        <h3 class="detail-title mb-4">
-                            <i class="fas fa-info-circle me-2"></i>
-                            <span id="overviewTitle">Ringkasan Proyek</span>
-                        </h3>
-                        
-                        <!-- Problem Section -->
-                        <div class="detail-section mb-5">
-                            <div class="section-icon problem-icon">
-                                <i class="fas fa-exclamation-triangle"></i>
+                        <span class="detail-eyebrow" id="overviewEyebrow">Studi Kasus</span>
+                        <h3 class="detail-title mb-4" id="overviewTitle">Ringkasan Proyek</h3>
+
+                        <!-- Optional Purpose Section -->
+                        <div class="detail-section mb-4 d-none" id="projectPurposeSection">
+                            <div class="section-icon">
+                                <i class="fas fa-bullseye"></i>
                             </div>
                             <div class="section-content">
-                                <h5 class="section-heading" id="problemLabel">Tantangan/Masalah</h5>
-                                <p class="section-text" id="projectProblem">Loading...</p>
+                                <h5 class="section-heading" id="purposeLabel">Tujuan</h5>
+                                <p class="section-text" id="projectPurpose"></p>
+                            </div>
+                        </div>
+
+                        <!-- Problem Section -->
+                        <div class="detail-section mb-4">
+                            <div class="section-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div class="section-content">
+                                <h5 class="section-heading" id="problemLabel">Tantangan</h5>
+                                <div class="section-text" id="projectProblem" aria-busy="true">
+                                    <span class="skeleton-box skeleton-line w-90"></span>
+                                    <span class="skeleton-box skeleton-line w-75"></span>
+                                    <span class="skeleton-box skeleton-line w-60"></span>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Solution Section -->
                         <div class="detail-section">
-                            <div class="section-icon solution-icon">
-                                <i class="fas fa-lightbulb"></i>
+                            <div class="section-icon">
+                                <i class="fas fa-award"></i>
                             </div>
                             <div class="section-content">
-                                <h5 class="section-heading" id="solutionLabel">Solusi & Hasil</h5>
-                                <p class="section-text" id="projectSolution">Loading...</p>
+                                <h5 class="section-heading" id="solutionLabel">Solusi &amp; Dampak</h5>
+                                <div class="section-text" id="projectSolution" aria-busy="true">
+                                    <span class="skeleton-box skeleton-line w-90"></span>
+                                    <span class="skeleton-box skeleton-line w-75"></span>
+                                    <span class="skeleton-box skeleton-line w-60"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Optional Features Section -->
+                        <div class="detail-section mt-4 d-none" id="projectFeaturesSection">
+                            <div class="section-icon">
+                                <i class="fas fa-list-check"></i>
+                            </div>
+                            <div class="section-content">
+                                <h5 class="section-heading" id="featuresLabel">Fitur Utama</h5>
+                                <ul class="features-list mb-0" id="projectFeatures"></ul>
                             </div>
                         </div>
                     </div>
@@ -130,31 +189,38 @@
                 <div class="col-lg-4">
                     <!-- Tools Card -->
                     <div class="detail-card mb-4">
-                        <h5 class="detail-card-title mb-3">
-                            <i class="fas fa-tools me-2"></i>
-                            <span id="toolsUsedLabel">Tools & Teknologi</span>
-                        </h5>
-                        <div class="tools-grid" id="projectTools">
-                            <!-- Tools will be loaded by JS -->
+                        <h5 class="detail-card-title mb-3" id="toolsUsedLabel">Tools &amp; Teknologi</h5>
+                        <div class="tools-grid" id="projectTools" aria-busy="true">
+                            <span class="skeleton-box skeleton-tool-pill" aria-hidden="true"></span>
+                            <span class="skeleton-box skeleton-tool-pill" aria-hidden="true"></span>
+                            <span class="skeleton-box skeleton-tool-pill" aria-hidden="true"></span>
+                            <span class="skeleton-box skeleton-tool-pill" aria-hidden="true"></span>
+                            <span class="skeleton-box skeleton-tool-pill" aria-hidden="true"></span>
+                            <span class="skeleton-box skeleton-tool-pill" aria-hidden="true"></span>
                         </div>
                     </div>
 
                     <!-- Project Info Card -->
                     <div class="detail-card">
-                        <h5 class="detail-card-title mb-3">
-                            <i class="fas fa-chart-line me-2"></i>
-                            <span id="projectInfoTitle">Informasi Proyek</span>
-                        </h5>
+                        <h5 class="detail-card-title mb-3" id="projectInfoTitle">Informasi Proyek</h5>
                         <div class="project-info-list">
                             <div class="info-item">
-                                <span class="info-label" id="categoryLabel">Kategori:</span>
-                                <span class="info-value" id="projectCategoryInfo">-</span>
+                                <span class="info-label" id="categoryLabel">Kategori</span>
+                                <span class="info-value" id="projectCategoryInfo"><span class="skeleton-box skeleton-inline-val"></span></span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label" id="statusLabel">Status:</span>
+                                <span class="info-label" id="statusLabel">Status</span>
                                 <span class="info-value">
-                                    <span class="badge bg-success" id="projectStatus">Selesai</span>
+                                    <span class="status-pill" id="projectStatus">Selesai</span>
                                 </span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" id="imagesCountLabel">Tangkapan Layar</span>
+                                <span class="info-value" id="projectImagesCount"><span class="skeleton-box skeleton-inline-val"></span></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" id="projectIdLabel">ID Proyek</span>
+                                <span class="info-value" id="projectIdInfo"><span class="skeleton-box skeleton-inline-val"></span></span>
                             </div>
                         </div>
                     </div>
@@ -164,25 +230,61 @@
     </section>
 
     <!-- Related Projects -->
-    <section class="related-projects-section">
-        <div class="container">
+    <section class="related-projects-section" id="relatedProjectsSection">
+        <div class="container container-xl">
             <div class="section-header text-center mb-5">
-                <h3 class="section-title" id="relatedTitle">Proyek Lainnya</h3>
-                <div class="section-divider"></div>
+                <p class="detail-eyebrow mb-2" id="relatedEyebrow">Karya Lainnya</p>
+                <h3 class="section-title" id="relatedTitle">Proyek Terkait</h3>
             </div>
 
-            <div id="relatedProjectsCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div id="relatedProjectsCarousel" class="carousel slide">
                 <div class="carousel-inner" id="relatedProjectsInner">
-                    <!-- Related projects will be loaded by JS -->
+                    <div class="carousel-item active" aria-hidden="true">
+                        <div class="row g-4">
+                            <div class="col-lg-4 col-md-6">
+                                <div class="related-project-card related-skeleton-card">
+                                    <div class="related-project-media skeleton-box related-skeleton-media"></div>
+                                    <div class="related-project-body">
+                                        <span class="skeleton-box skeleton-badge-pill mb-3"></span>
+                                        <span class="skeleton-box skeleton-card-title"></span>
+                                        <span class="skeleton-box skeleton-line w-90"></span>
+                                        <span class="skeleton-box skeleton-line w-60"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 d-none d-md-block">
+                                <div class="related-project-card related-skeleton-card">
+                                    <div class="related-project-media skeleton-box related-skeleton-media"></div>
+                                    <div class="related-project-body">
+                                        <span class="skeleton-box skeleton-badge-pill mb-3"></span>
+                                        <span class="skeleton-box skeleton-card-title"></span>
+                                        <span class="skeleton-box skeleton-line w-90"></span>
+                                        <span class="skeleton-box skeleton-line w-60"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 d-none d-lg-block">
+                                <div class="related-project-card related-skeleton-card">
+                                    <div class="related-project-media skeleton-box related-skeleton-media"></div>
+                                    <div class="related-project-body">
+                                        <span class="skeleton-box skeleton-badge-pill mb-3"></span>
+                                        <span class="skeleton-box skeleton-card-title"></span>
+                                        <span class="skeleton-box skeleton-line w-90"></span>
+                                        <span class="skeleton-box skeleton-line w-60"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <button class="carousel-control-prev" type="button" data-bs-target="#relatedProjectsCarousel" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <button class="carousel-control-prev" type="button" data-bs-target="#relatedProjectsCarousel" data-bs-slide="prev" id="relatedPrevBtn" aria-label="Previous related projects">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
                     <span class="visually-hidden">Previous</span>
                 </button>
 
-                <button class="carousel-control-next" type="button" data-bs-target="#relatedProjectsCarousel" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <button class="carousel-control-next" type="button" data-bs-target="#relatedProjectsCarousel" data-bs-slide="next" id="relatedNextBtn" aria-label="Next related projects">
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
                     <span class="visually-hidden">Next</span>
                 </button>
             </div>
@@ -190,18 +292,15 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
+    <section class="cta-section" id="ctaSection">
+        <div class="container container-xl">
             <div class="cta-card text-center">
-                <div class="cta-icon mb-4">
-                    <i class="fas fa-rocket"></i>
-                </div>
-                <h3 class="cta-title mb-3" id="ctaTitle">Tertarik untuk Berkolaborasi?</h3>
+                <h3 class="cta-title mb-3" id="ctaTitle">Ingin Berkolaborasi?</h3>
                 <p class="cta-description mb-4" id="ctaDescription">
-                    Mari wujudkan proyek digital Anda bersama saya. Hubungi sekarang untuk diskusi lebih lanjut.
+                    Mari wujudkan sistem digital yang cepat dan andal bersama saya. Hubungi sekarang untuk diskusi lebih lanjut.
                 </p>
-                <a href="index.html#contact" class="btn btn-primary btn-lg rounded-pill px-5">
-                    <i class="fas fa-envelope me-2"></i>
+                <a href="index.html#contact" class="btn btn-accent detail-pill-btn" id="ctaContactLink">
+                    <i class="fas fa-envelope"></i>
                     <span id="ctaButton">Hubungi Saya</span>
                 </a>
             </div>
@@ -210,21 +309,21 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    <p class="mb-0" id="footerText">© 2025 Deva Adzny. Hak Cipta Dilindungi.</p>
+        <div class="container container-xl">
+            <div class="row align-items-center g-3">
+                <div class="col-md-6 text-center text-md-start">
+                    <span id="footerText">© 2026 Deva Adzny. Dibangun dengan kode bersih &amp; presisi.</span>
                 </div>
                 <div class="col-md-6 text-center text-md-end">
-                    <div class="social-links-footer">
-                        <a href="#" class="social-link-footer" title="GitHub">
-                            <i class="fab fa-github"></i>
+                    <div class="social-links-footer justify-content-md-end">
+                        <a href="https://www.linkedin.com/in/deva-adzany" target="_blank" rel="noopener noreferrer" class="social-link-footer" title="LinkedIn" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://www.linkedin.com/in/deva-adzany" class="social-link" title="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
+                        <a href="mailto:deva.adzany00@gmail.com" class="social-link-footer" title="Email" aria-label="Email">
+                            <i class="fas fa-envelope"></i>
                         </a>
-                        <a href="#" class="social-link-footer" title="Instagram">
-                            <i class="fab fa-instagram"></i>
+                        <a href="https://wa.me/6281325367771" target="_blank" rel="noopener noreferrer" class="social-link-footer" title="WhatsApp" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
                         </a>
                     </div>
                 </div>
@@ -232,12 +331,34 @@
         </div>
     </footer>
 
+    <!-- Lightbox Modal -->
+    <div class="modal fade lightbox-modal" id="imageLightboxModal" tabindex="-1" aria-labelledby="lightboxModalTitle" aria-hidden="true" data-lenis-prevent>
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="lightboxModalTitle">Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="lightboxImage" src="" alt="Full resolution preview">
+                    <p class="mt-3 mb-0 text-muted small" id="lightboxCaption"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Back to Top Button -->
-    <button class="back-to-top-btn" id="backToTopBtn" onclick="scrollToTop()">
+    <button class="back-to-top-btn" id="backToTopBtn" type="button" onclick="scrollToTop()" aria-label="Back to Top">
         <i class="fas fa-arrow-up"></i>
     </button>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/site-data.js"></script>
     <script src="assets/js/detail-project.js"></script>
+    <script type="module" src="assets/js/motion-effects.js"></script>
 </body>
 </html>

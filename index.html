@@ -1,139 +1,271 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">Deva Adzny - Portfolio</title>
-    
+    <title id="pageTitle">Deva Adzny - Fullstack Developer</title>
+    <script>
+        (function () {
+            document.documentElement.classList.add('js-ready');
+            if (window.location.hash && 'scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+            var savedTheme = localStorage.getItem('theme') || 'dark';
+            var theme = savedTheme === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
+    </script>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="#home">
-                <i class="fas fa-code me-2"></i>Deva Adzny
+        <div class="container container-xl">
+            <a class="navbar-brand" href="#home" data-testid="nav-brand">
+                <span class="brand-mark">&gt;_</span>
+                <span>deva-adzny</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" data-testid="mobile-menu-toggler">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center" id="navMenu">
-                    <!-- Navigation items will be inserted here by JS -->
+                <ul class="navbar-nav ms-auto align-items-lg-center" id="navMenu">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Keahlian</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Proyek</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Pengalaman</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
                 </ul>
-                <button class="theme-toggle-btn ms-3" onclick="toggleTheme()" title="Toggle Theme">
-                    <i id="themeIcon" class="fas fa-moon"></i>
-                </button>
-                <button class="btn btn-outline-primary btn-sm rounded-pill ms-3" onclick="toggleLanguage()">
-                    <i class="fas fa-globe me-1"></i><span id="langText">EN</span>
-                </button>
+                <div class="nav-actions ms-lg-3">
+                    <button class="icon-button" type="button" onclick="toggleTheme()" title="Toggle Theme" aria-label="Toggle Theme" data-testid="theme-toggle-button">
+                        <i id="themeIcon" class="fas fa-sun"></i>
+                    </button>
+                    <button class="language-button" type="button" onclick="toggleLanguage()" aria-label="Toggle Language" data-testid="language-toggle-button">
+                        <i class="fas fa-globe"></i>
+                        <span class="lang-label" id="langText">EN</span>
+                    </button>
+                </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero-section" id="home">
-        <div class="hero-background">
-            <div class="hero-shapes">
-                <div class="shape shape-1"></div>
-                <div class="shape shape-2"></div>
-                <div class="shape shape-3"></div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="row align-items-center min-vh-100">
-                <div class="col-lg-6 hero-content">
-                    <div class="hero-badge mb-3">
-                        <i class="fas fa-hand-wave me-2"></i>
-                        <span id="heroGreeting">Halo! Saya Deva Adzny</span>
+        <div class="container container-xl">
+            <div class="hero-grid">
+                <div>
+                    <div class="eyebrow">
+                        <span class="status-dot"></span>
+                        <span id="heroAvailability">TERBUKA UNTUK PERAN FULLSTACK &amp; BACKEND</span>
                     </div>
-                    <h1 class="hero-title mb-3" id="heroSubtitle">Fullstack Developer</h1>
-                    <p class="hero-description mb-4" id="heroQuote">
-                        Menciptakan solusi digital yang efisien dan elegan dari awal hingga akhir.
+                    <div class="hero-kicker">
+                        <span id="heroKickerRole">FULLSTACK DEVELOPER</span>
+                        <span>/</span>
+                        <span id="heroKickerStack">LARAVEL · CODEIGNITER · AI &amp; INFRASTRUKTUR</span>
+                    </div>
+                    <h1 id="heroHeadline">Membangun sistem <em>enterprise &amp; AI</em> yang cepat dan andal.</h1>
+                    <p class="hero-description" id="heroQuote">
+                        Fullstack Developer spesialis sistem internal perusahaan—HRIS, e-Finance, manajemen aset, CRM, POS, dan automasi WhatsApp/AI untuk 500+ karyawan.
                     </p>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary btn-lg rounded-pill px-4 me-3">
-                            <i class="fas fa-briefcase me-2"></i>
-                            <span id="heroWorksBtnText">Lihat Hasil Karya Saya</span>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-accent" data-testid="hero-cta-projects">
+                            <i class="fas fa-terminal"></i>
+                            <span id="heroWorksBtnText">Lihat Portofolio</span>
                         </a>
-                        <a href="#contact" class="btn btn-outline-primary btn-lg rounded-pill px-4">
-                            <i class="fas fa-envelope me-2"></i>
+                        <a href="#contact" class="btn btn-quiet" data-testid="hero-cta-contact">
+                            <i class="fas fa-envelope"></i>
                             <span id="heroContactBtn">Hubungi Saya</span>
                         </a>
+                        <a href="assets/file/CV_Deva_Adzany_ID.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-quiet" id="cvLink" data-testid="hero-cv-download">
+                            <i class="fas fa-file-pdf"></i>
+                            <span id="heroCVBtn">Unduh CV (PDF)</span>
+                        </a>
+                    </div>
+                    <div class="hero-metrics" id="heroMetrics">
+                        <div class="metric"><strong>22+</strong><span>Proyek Selesai</span></div>
+                        <div class="metric"><strong>500+</strong><span>Pengguna Sistem</span></div>
+                        <div class="metric"><strong>&lt;1d</strong><span>Muat Query Keuangan</span></div>
+                        <div class="metric"><strong>98%</strong><span>Akurasi Model CNN</span></div>
                     </div>
                 </div>
-                <div class="col-lg-6">
-                    <div class="hero-image-wrapper">
-                        <div class="hero-image-blob"></div>
-                        <img src="assets/img/crop-profile-square.png" class="hero-image" alt="Deva Adzny">
-                        <div class="hero-stats">
-                            <div class="stat-item">
-                                <div class="stat-number">3+</div>
-                                <div class="stat-label" id="yearsExp">Tahun Pengalaman</div>
+
+                <div class="hero-dossier">
+                    <div class="terminal-window">
+                        <div class="terminal-bar">
+                            <div class="terminal-dots">
+                                <span></span><span></span><span></span>
                             </div>
-                            <!-- <div class="stat-item">
-                                <div class="stat-number">50+</div>
-                                <div class="stat-label" id="projectsCompleted">Proyek Selesai</div>
-                            </div> -->
+                            <span>deva@production:~</span>
+                            <span class="terminal-branch">branch: main</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-line">
+                                <span class="terminal-prompt">$</span>
+                                <span id="dossierCmdWhoami">cat profile.json</span>
+                            </div>
+                            <div class="terminal-output">
+                                <div id="dossierRole">Fullstack Developer (Laravel &amp; CI3)</div>
+                                <div id="dossierLocation"><span>DI Yogyakarta, Indonesia</span></div>
+                            </div>
+
+                            <div class="profile-frame img-skeleton">
+                                <img src="assets/img/crop-profile-square.png" alt="Deva Adzny - Fullstack Developer" class="img-loading">
+                                <div class="profile-caption">
+                                    <span class="status-dot"></span>
+                                    <span id="dossierStatus">AKTIF DI PRODUKSI</span>
+                                </div>
+                            </div>
+
+                            <div class="terminal-line mt-2">
+                                <span class="terminal-prompt">$</span>
+                                <span id="dossierCmdImpact">git log --stat -n 3</span>
+                            </div>
+                            <div class="terminal-output output-list" id="dossierHighlights">
+                                <div><span>+</span>Pangkas muat dashboard keuangan 5–20 detik ke &lt;1 detik</div>
+                                <div><span>+</span>Rilis evaluasi 360° aktif (8 tabel, 500+ karyawan)</div>
+                                <div><span>+</span>Otomasi lead LLM + n8n + WhatsApp API GoWA</div>
+                            </div>
+
+                            <div class="dossier-meta">
+                                <span id="dossierEdu">S1 Informatika — UPN &quot;Veteran&quot; Yogyakarta (IPK 3,52)</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <a href="#about">
-                <i class="fas fa-chevron-down"></i>
+
+            <a href="#about" class="hero-scroll" aria-label="Scroll to About">
+                <span class="scroll-line"></span>
+                <span id="heroScrollLabel">GULIR UNTUK EKSPLORASI</span>
             </a>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section class="section-padding" id="about">
-        <div class="container">
-            <div class="section-header text-center mb-5">
-                <span class="section-subtitle" id="aboutSubtitle">Kenali Saya Lebih Dekat</span>
-                <h2 class="section-title" id="aboutTitle">Tentang Saya</h2>
-                <div class="section-divider"></div>
-            </div>
-            <div class="row justify-content-center mb-5">
-                <div class="col-lg-8">
-                    <p class="lead text-center" id="aboutDesc">
-                        Saya adalah Pengembang Fullstack yang antusias dengan 5 tahun pengalaman membangun aplikasi web menggunakan teknologi modern.
-                    </p>
-                    <div class="hero-buttons d-flex justify-content-center">
-                        <a href="#" class="btn btn-outline-primary btn-lg rounded-pill px-4" id="cvLink">
-                            <i class="fas fa-envelope me-2"></i>
-                            <span id="heroCVBtn">CV Saya</span>
-                        </a>
-                    </div>
+    <!-- About & Principles Section -->
+    <section class="section-shell section-light" id="about">
+        <div class="container container-xl">
+            <div class="section-heading-row reveal">
+                <div>
+                    <p class="section-index" id="aboutIndex">01 // LATAR BELAKANG</p>
+                    <h2 id="aboutTitle">Dirancang untuk kecepatan, skala &amp; keandalan</h2>
                 </div>
+                <p class="section-note" id="aboutNote">
+                    Berfokus pada optimasi query terukur, skema database relasional yang bersih, dan alur kerja yang dipakai harian di produksi.
+                </p>
             </div>
 
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fas fa-code"></i>
+            <div class="about-grid">
+                <div class="about-intro reveal">
+                    <p id="aboutDesc">
+                        Fullstack Developer (Laravel &amp; CodeIgniter) yang membangun dan mengoptimalkan sistem internal perusahaan—HRIS, e-Finance, manajemen aset, CRM, POS, dan automasi WhatsApp/AI—untuk perusahaan berskala 500+ karyawan.
+                    </p>
+                    <a href="assets/file/CV_Deva_Adzany_ID.pdf" target="_blank" rel="noopener noreferrer" class="text-link" id="aboutCvLink">
+                        <i class="fas fa-file-pdf"></i>
+                        <span id="aboutCvBtnLabel">Buka CV Lengkap (PDF ID)</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="principles-list reveal reveal-delay" id="principlesList">
+                    <div class="principle skeleton-principle" aria-hidden="true">
+                        <span class="skeleton-box skeleton-principle-num"></span>
+                        <div>
+                            <span class="skeleton-box skeleton-principle-title"></span>
+                            <span class="skeleton-box skeleton-line w-90"></span>
                         </div>
-                        <h4 class="skill-title" id="langLabel">Bahasa Pemrograman</h4>
-                        <div class="skill-tags" id="programmingLanguages">
-                            <!-- Skills will be loaded by JS -->
+                    </div>
+                    <div class="principle skeleton-principle" aria-hidden="true">
+                        <span class="skeleton-box skeleton-principle-num"></span>
+                        <div>
+                            <span class="skeleton-box skeleton-principle-title"></span>
+                            <span class="skeleton-box skeleton-line w-75"></span>
+                        </div>
+                    </div>
+                    <div class="principle skeleton-principle" aria-hidden="true">
+                        <span class="skeleton-box skeleton-principle-num"></span>
+                        <div>
+                            <span class="skeleton-box skeleton-principle-title"></span>
+                            <span class="skeleton-box skeleton-line w-90"></span>
+                        </div>
+                    </div>
+                    <div class="principle skeleton-principle" aria-hidden="true">
+                        <span class="skeleton-box skeleton-principle-num"></span>
+                        <div>
+                            <span class="skeleton-box skeleton-principle-title"></span>
+                            <span class="skeleton-box skeleton-line w-75"></span>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
-                    <div class="skill-card">
-                        <div class="skill-icon">
-                            <i class="fas fa-tools"></i>
-                        </div>
-                        <h4 class="skill-title" id="toolsLabel">Framework & Tools</h4>
-                        <div class="skill-tags" id="devTools">
-                            <!-- Tools will be loaded by JS -->
-                        </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Matrix Section -->
+    <section class="section-shell" id="skills">
+        <div class="container container-xl">
+            <div class="section-heading-row reveal">
+                <div>
+                    <p class="section-index" id="skillsIndex">02 // KEAHLIAN TEKNIS</p>
+                    <h2 id="skillsTitle">Matriks Teknologi</h2>
+                </div>
+                <p class="section-note" id="skillsNote">
+                    Stack inti produksi yang terbukti di sistem ERP/HRIS perusahaan, CRM klien, kasir real-time, dan aplikasi Machine Learning.
+                </p>
+            </div>
+
+            <div class="skills-matrix reveal" id="skillsMatrix">
+                <div class="skill-column skeleton-skill-col" aria-hidden="true">
+                    <div class="skill-column-head">
+                        <span class="skeleton-box skeleton-principle-num"></span>
+                        <span class="skeleton-box skeleton-line w-60"></span>
+                    </div>
+                    <div class="skeleton-skill-tags">
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                    </div>
+                </div>
+                <div class="skill-column skeleton-skill-col" aria-hidden="true">
+                    <div class="skill-column-head">
+                        <span class="skeleton-box skeleton-principle-num"></span>
+                        <span class="skeleton-box skeleton-line w-60"></span>
+                    </div>
+                    <div class="skeleton-skill-tags">
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                    </div>
+                </div>
+                <div class="skill-column skeleton-skill-col" aria-hidden="true">
+                    <div class="skill-column-head">
+                        <span class="skeleton-box skeleton-principle-num"></span>
+                        <span class="skeleton-box skeleton-line w-60"></span>
+                    </div>
+                    <div class="skeleton-skill-tags">
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                    </div>
+                </div>
+                <div class="skill-column skeleton-skill-col" aria-hidden="true">
+                    <div class="skill-column-head">
+                        <span class="skeleton-box skeleton-principle-num"></span>
+                        <span class="skeleton-box skeleton-line w-60"></span>
+                    </div>
+                    <div class="skeleton-skill-tags">
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
+                        <span class="skeleton-box skeleton-skill-pill"></span>
                     </div>
                 </div>
             </div>
@@ -141,30 +273,211 @@
     </section>
 
     <!-- Projects Section -->
-    <section class="section-padding bg-light" id="projects">
-        <div class="container">
-            <div class="section-header text-center mb-5">
-                <span class="section-subtitle" id="projectsSubtitle">Portfolio Saya</span>
-                <h2 class="section-title" id="projectsTitle">Proyek Terbaru</h2>
-                <div class="section-divider"></div>
+    <section class="section-shell section-light" id="projects">
+        <div class="container container-xl">
+            <div class="section-heading-row reveal">
+                <div>
+                    <p class="section-index" id="projectsIndex">03 // PORTOFOLIO</p>
+                    <h2 id="projectsTitle">Proyek Unggulan</h2>
+                </div>
+                <p class="section-note" id="projectsNote">
+                    Pilih kategori untuk meninjau arsitektur, desain database, tantangan teknis, dan dampak sistem di produksi.
+                </p>
             </div>
 
-            <!-- Category Filters -->
-            <div class="filter-wrapper mb-5">
-                <div class="category-filters" id="categoryFilters">
-                    <!-- Filter buttons will be inserted by JS -->
+            <div class="filter-scroll" id="categoryFilters" role="tablist" aria-label="Project Categories" data-lenis-prevent>
+                <span class="skeleton-box skeleton-filter-pill" aria-hidden="true"></span>
+                <span class="skeleton-box skeleton-filter-pill" aria-hidden="true"></span>
+                <span class="skeleton-box skeleton-filter-pill" aria-hidden="true"></span>
+                <span class="skeleton-box skeleton-filter-pill" aria-hidden="true"></span>
+                <span class="skeleton-box skeleton-filter-pill" aria-hidden="true"></span>
+            </div>
+
+            <div class="row g-4 project-grid" id="projectsGrid" aria-busy="true">
+                <div class="col-lg-4 col-md-6 col-12 project-col" aria-hidden="true">
+                    <div class="project-card skeleton-card">
+                        <div class="project-media">
+                            <div class="project-card-top">
+                                <span class="skeleton-box skeleton-badge-pill"></span>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                            <div class="project-image-wrapper skeleton-box"></div>
+                        </div>
+                        <div class="project-body">
+                            <span class="skeleton-box skeleton-card-title"></span>
+                            <span class="skeleton-box skeleton-line w-90"></span>
+                            <span class="skeleton-box skeleton-line w-75"></span>
+                            <div class="project-footer">
+                                <div class="project-tools">
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                </div>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12 project-col" aria-hidden="true">
+                    <div class="project-card skeleton-card">
+                        <div class="project-media">
+                            <div class="project-card-top">
+                                <span class="skeleton-box skeleton-badge-pill"></span>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                            <div class="project-image-wrapper skeleton-box"></div>
+                        </div>
+                        <div class="project-body">
+                            <span class="skeleton-box skeleton-card-title"></span>
+                            <span class="skeleton-box skeleton-line w-90"></span>
+                            <span class="skeleton-box skeleton-line w-75"></span>
+                            <div class="project-footer">
+                                <div class="project-tools">
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                </div>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12 project-col" aria-hidden="true">
+                    <div class="project-card skeleton-card">
+                        <div class="project-media">
+                            <div class="project-card-top">
+                                <span class="skeleton-box skeleton-badge-pill"></span>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                            <div class="project-image-wrapper skeleton-box"></div>
+                        </div>
+                        <div class="project-body">
+                            <span class="skeleton-box skeleton-card-title"></span>
+                            <span class="skeleton-box skeleton-line w-90"></span>
+                            <span class="skeleton-box skeleton-line w-75"></span>
+                            <div class="project-footer">
+                                <div class="project-tools">
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                </div>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12 project-col" aria-hidden="true">
+                    <div class="project-card skeleton-card">
+                        <div class="project-media">
+                            <div class="project-card-top">
+                                <span class="skeleton-box skeleton-badge-pill"></span>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                            <div class="project-image-wrapper skeleton-box"></div>
+                        </div>
+                        <div class="project-body">
+                            <span class="skeleton-box skeleton-card-title"></span>
+                            <span class="skeleton-box skeleton-line w-90"></span>
+                            <span class="skeleton-box skeleton-line w-75"></span>
+                            <div class="project-footer">
+                                <div class="project-tools">
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                </div>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12 project-col" aria-hidden="true">
+                    <div class="project-card skeleton-card">
+                        <div class="project-media">
+                            <div class="project-card-top">
+                                <span class="skeleton-box skeleton-badge-pill"></span>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                            <div class="project-image-wrapper skeleton-box"></div>
+                        </div>
+                        <div class="project-body">
+                            <span class="skeleton-box skeleton-card-title"></span>
+                            <span class="skeleton-box skeleton-line w-90"></span>
+                            <span class="skeleton-box skeleton-line w-75"></span>
+                            <div class="project-footer">
+                                <div class="project-tools">
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                </div>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-12 project-col" aria-hidden="true">
+                    <div class="project-card skeleton-card">
+                        <div class="project-media">
+                            <div class="project-card-top">
+                                <span class="skeleton-box skeleton-badge-pill"></span>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                            <div class="project-image-wrapper skeleton-box"></div>
+                        </div>
+                        <div class="project-body">
+                            <span class="skeleton-box skeleton-card-title"></span>
+                            <span class="skeleton-box skeleton-line w-90"></span>
+                            <span class="skeleton-box skeleton-line w-75"></span>
+                            <div class="project-footer">
+                                <div class="project-tools">
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                    <span class="skeleton-box skeleton-skill-pill"></span>
+                                </div>
+                                <span class="skeleton-box skeleton-id-pill"></span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Projects Grid -->
-            <div class="row g-4" id="projectsGrid">
-                <!-- Project cards will be inserted by JS -->
-                <div class="col-12">
-                    <div class="text-center py-5">
-                        <div class="spinner-border text-primary" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                        <p class="mt-3 text-muted">Memuat proyek...</p>
+    <!-- Experience Timeline Section -->
+    <section class="section-shell" id="experience">
+        <div class="container container-xl">
+            <div class="section-heading-row reveal">
+                <div>
+                    <p class="section-index" id="experienceIndex">04 // REKAM JEJAK</p>
+                    <h2 id="experienceTitle">Pengalaman Kerja &amp; Teknikal</h2>
+                </div>
+                <p class="section-note" id="experienceNote">
+                    Riwayat pengembangan sistem produksi dari enterprise HRIS/e-Finance, supervisi agensi, proyek AI/POS, hingga integrasi API.
+                </p>
+            </div>
+
+            <div class="timeline reveal" id="experienceTimeline">
+                <div class="timeline-item skeleton-timeline-item" aria-hidden="true">
+                    <div class="timeline-date"><span class="skeleton-box skeleton-date-bar"></span></div>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="skeleton-box skeleton-org-bar"></span>
+                        <span class="skeleton-box skeleton-role-bar"></span>
+                        <span class="skeleton-box skeleton-line w-90"></span>
+                        <span class="skeleton-box skeleton-line w-75"></span>
+                    </div>
+                </div>
+                <div class="timeline-item skeleton-timeline-item" aria-hidden="true">
+                    <div class="timeline-date"><span class="skeleton-box skeleton-date-bar"></span></div>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="skeleton-box skeleton-org-bar"></span>
+                        <span class="skeleton-box skeleton-role-bar"></span>
+                        <span class="skeleton-box skeleton-line w-90"></span>
+                        <span class="skeleton-box skeleton-line w-60"></span>
+                    </div>
+                </div>
+                <div class="timeline-item skeleton-timeline-item" aria-hidden="true">
+                    <div class="timeline-date"><span class="skeleton-box skeleton-date-bar"></span></div>
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="skeleton-box skeleton-org-bar"></span>
+                        <span class="skeleton-box skeleton-role-bar"></span>
+                        <span class="skeleton-box skeleton-line w-75"></span>
+                        <span class="skeleton-box skeleton-line w-60"></span>
                     </div>
                 </div>
             </div>
@@ -172,70 +485,68 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="section-padding" id="contact">
-        <div class="container">
-            <div class="section-header text-center mb-5">
-                <span class="section-subtitle" id="contactSubtitle">Mari Berkolaborasi</span>
-                <h2 class="section-title" id="contactTitle">Hubungi Saya</h2>
-                <div class="section-divider"></div>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="contact-card">
-                        <form id="contactForm" class="contact-form">
-                            <div class="row g-4">
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="text" class="form-control" id="nameInput" name="name" placeholder="Nama" required>
-                                        <label for="nameInput">
-                                            <i class="fas fa-user me-2"></i>
-                                            <span id="namePlaceholder">Nama Anda</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating">
-                                        <input type="email" class="form-control" id="emailInput" name="email" placeholder="Email" required>
-                                        <label for="emailInput">
-                                            <i class="fas fa-envelope me-2"></i>
-                                            <span id="emailPlaceholder">Email Anda</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <textarea class="form-control" id="messageInput" name="message" placeholder="Pesan" style="height: 150px" required></textarea>
-                                        <label for="messageInput">
-                                            <i class="fas fa-message me-2"></i>
-                                            <span id="messagePlaceholder">Pesan Anda</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <div class="col-12 text-center">
-                                    <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5">
-                                        <i class="fas fa-paper-plane me-2"></i>
-                                        <span id="sendBtnText">Kirim Pesan</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+    <section class="section-shell section-light contact-section" id="contact">
+        <div class="container container-xl">
+            <div class="contact-grid">
+                <div class="contact-copy reveal">
+                    <p class="section-index" id="contactIndex">05 // KONTAK</p>
+                    <h2 id="contactTitle">Mari bangun sistem yang berdampak</h2>
+                    <p id="contactDesc">
+                        Terbuka untuk peluang Fullstack atau Backend Engineer serta kolaborasi arsitektur sistem. Kirim pesan langsung atau hubungi lewat kanal di bawah.
+                    </p>
 
-                    <!-- Social Media Links -->
-                    <div class="social-links text-center mt-5">
-                        <a href="#" class="social-link" title="GitHub">
-                            <i class="fab fa-github"></i>
+                    <div class="contact-links">
+                        <div class="contact-link-row">
+                            <a href="mailto:deva.adzany00@gmail.com">
+                                <i class="fas fa-envelope"></i>
+                                <span>deva.adzany00@gmail.com</span>
+                            </a>
+                            <button type="button" class="copy-email-btn" id="copyEmailBtn" onclick="copyEmail()">
+                                <i class="fas fa-copy me-1"></i><span id="copyEmailLabel">Salin email</span>
+                            </button>
+                        </div>
+                        <a href="https://www.linkedin.com/in/deva-adzany" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-linkedin-in"></i>
+                            <span>linkedin.com/in/deva-adzany</span>
                         </a>
-                        <a href="https://www.linkedin.com/in/deva-adzany" class="social-link" title="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
+                        <a href="https://wa.me/6281325367771" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>+62 813-2536-7771 (WhatsApp)</span>
                         </a>
-                        <a href="#" class="social-link" title="Instagram">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#" class="social-link" title="Twitter">
-                            <i class="fab fa-twitter"></i>
+                        <a href="assets/file/CV_Deva_Adzany_ID.pdf" target="_blank" rel="noopener noreferrer" id="contactCvLink">
+                            <i class="fas fa-file-pdf"></i>
+                            <span id="contactCvLabel">Unduh CV (PDF)</span>
                         </a>
                     </div>
+                </div>
+
+                <div class="contact-terminal reveal reveal-delay">
+                    <div class="terminal-bar">
+                        <div class="terminal-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span id="terminalContactTitle">kirim-pesan.sh</span>
+                        <span class="terminal-branch" id="terminalContactBranch">POST /api/send-email</span>
+                    </div>
+                    <form id="contactForm" data-testid="contact-form">
+                        <div class="form-row">
+                            <label for="nameInput" id="nameLabel">Nama Anda</label>
+                            <input type="text" id="nameInput" name="name" placeholder="Nama lengkap / perusahaan" required data-testid="contact-input-name">
+                        </div>
+                        <div class="form-row">
+                            <label for="emailInput" id="emailLabel">Email Anda</label>
+                            <input type="email" id="emailInput" name="email" placeholder="nama@perusahaan.com" required data-testid="contact-input-email">
+                        </div>
+                        <div class="form-row">
+                            <label for="messageInput" id="messageLabel">Pesan Anda</label>
+                            <textarea id="messageInput" name="message" rows="4" placeholder="Ceritakan kebutuhan sistem atau peran yang ditawarkan..." required data-testid="contact-input-message"></textarea>
+                        </div>
+                        <button type="submit" id="sendBtn" class="btn btn-accent w-100" data-testid="contact-submit-button">
+                            <i class="fas fa-paper-plane"></i>
+                            <span id="sendBtnText">Kirim Pesan</span>
+                        </button>
+                        <div id="contactFeedback" class="form-status" role="status" aria-live="polite"></div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -243,14 +554,16 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    <p class="mb-0" id="footerText">© 2025 Deva Adzny. Hak Cipta Dilindungi.</p>
+        <div class="container container-xl">
+            <div class="footer-inner">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="footer-mark">&gt;_</span>
+                    <span id="footerText">© 2026 Deva Adzny. Dibangun dengan kode bersih &amp; presisi.</span>
                 </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <a href="#home" class="back-to-top">
-                        <i class="fas fa-arrow-up me-2"></i>
+                <div class="footer-meta">
+                    <a href="assets/file/CV_Deva_Adzany_ID.pdf" target="_blank" rel="noopener noreferrer" id="footerCvLink">CV PDF</a>
+                    <a href="#home" data-testid="footer-back-to-top">
+                        <i class="fas fa-arrow-up me-1"></i>
                         <span id="backToTop">Kembali ke Atas</span>
                     </a>
                 </div>
@@ -259,6 +572,12 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="assets/js/animations.js"></script>
+    <script src="assets/js/site-data.js"></script>
     <script src="assets/js/script.js"></script>
+    <script type="module" src="assets/js/motion-effects.js"></script>
 </body>
 </html>

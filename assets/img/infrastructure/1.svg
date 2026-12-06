@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#accent)"/>
+
+  <text x="60" y="68" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">End-to-End Server &amp; Automation Infrastructure</text>
+  <text x="60" y="100" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="16">DigitalOcean VPS • IDCloudHost Hyperspace (n8n) • Cloudflare DNS &amp; SSL/TLS • Nginx Reverse Proxy</text>
+
+  <!-- Cloudflare Edge -->
+  <rect x="60" y="160" width="240" height="360" rx="16" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/>
+  <rect x="60" y="160" width="240" height="44" rx="16" fill="#F59E0B" fill-opacity="0.18"/>
+  <text x="180" y="188" text-anchor="middle" fill="#FBBF24" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Cloudflare Edge</text>
+  <text x="85" y="242" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">DNS &amp; SSL/TLS Full</text>
+  <text x="85" y="272" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• geosantaraindo.com</text>
+  <text x="85" y="298" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• geosantara.com (legacy)</text>
+  <text x="85" y="324" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Subdomain routing</text>
+  <text x="85" y="368" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Security &amp; Caching</text>
+  <text x="85" y="398" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• DDoS &amp; WAF rules</text>
+  <text x="85" y="424" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• HTTPS Enforced</text>
+  <text x="85" y="450" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Zero-downtime cutover</text>
+
+  <!-- DigitalOcean VPS -->
+  <rect x="410" y="150" width="330" height="200" rx="16" fill="#1E293B" stroke="#3B82F6" stroke-width="2"/>
+  <rect x="410" y="150" width="330" height="44" rx="16" fill="#3B82F6" fill-opacity="0.2"/>
+  <text x="575" y="178" text-anchor="middle" fill="#60A5FA" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">DigitalOcean VPS (Ubuntu)</text>
+  <text x="435" y="226" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">Nginx + PHP-FPM + Laravel Stack</text>
+  <text x="435" y="254" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Official Website &amp; Internal CRM</text>
+  <text x="435" y="278" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Security hardening (UFW, SSH Keys)</text>
+  <text x="435" y="302" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Automated deployment pipeline</text>
+  <text x="435" y="326" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• MySQL Database &amp; Backups</text>
+
+  <!-- IDCloudHost Hyperspace -->
+  <rect x="410" y="375" width="330" height="165" rx="16" fill="#1E293B" stroke="#10B981" stroke-width="2"/>
+  <rect x="410" y="375" width="330" height="44" rx="16" fill="#10B981" fill-opacity="0.2"/>
+  <text x="575" y="403" text-anchor="middle" fill="#34D399" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">IDCloudHost Hyperspace (n8n)</text>
+  <text x="435" y="450" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">Dedicated Automation &amp; AI Server</text>
+  <text x="435" y="478" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• n8n Self-Hosted Workflows</text>
+  <text x="435" y="502" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• Webhook &amp; WhatsApp/LLM Pipeline</text>
+  <text x="435" y="526" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13">• PostgreSQL Persistence Layer</text>
+
+  <!-- Services / Integrations -->
+  <rect x="850" y="150" width="290" height="390" rx="16" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+  <rect x="850" y="150" width="290" height="44" rx="16" fill="#64748B" fill-opacity="0.25"/>
+  <text x="995" y="178" text-anchor="middle" fill="#F1F5F9" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Connected Production Services</text>
+
+  <rect x="875" y="218" width="240" height="72" rx="10" fill="#0F172A" stroke="#334155"/>
+  <text x="895" y="248" fill="#60A5FA" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Web &amp; CRM Portal</text>
+  <text x="895" y="272" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Laravel • REST API • Role Auth</text>
+
+  <rect x="875" y="310" width="240" height="72" rx="10" fill="#0F172A" stroke="#334155"/>
+  <text x="895" y="340" fill="#34D399" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">AI Lead Chatbot</text>
+  <text x="895" y="364" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="12">OpenAI / LLM • Real-Time Webhooks</text>
+
+  <rect x="875" y="402" width="240" height="72" rx="10" fill="#0F172A" stroke="#334155"/>
+  <text x="895" y="432" fill="#FBBF24" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">SEO WordPress Hub</text>
+  <text x="895" y="456" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Subdomain Integration • GSC &amp; GA4</text>
+
+  <text x="995" y="516" text-anchor="middle" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="12">100% In-House Controlled Infrastructure</text>
+
+  <!-- Arrows -->
+  <line x1="300" y1="260" x2="404" y2="260" stroke="#60A5FA" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="300" y1="450" x2="404" y2="450" stroke="#34D399" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="740" y1="254" x2="844" y2="254" stroke="#60A5FA" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="740" y1="450" x2="844" y2="350" stroke="#34D399" stroke-width="2.5" marker-end="url(#arrow)"/>
+</svg>
+

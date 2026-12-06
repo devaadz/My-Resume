@@ -1,25 +1,104 @@
 {
     "texts": {
         "en": {
-            "navbar": ["Home", "About", "Projects", "Contact"],
+            "navbar": [
+                "Home",
+                "About",
+                "Skills",
+                "Projects",
+                "Experience",
+                "Contact"
+            ],
             "hero": {
+                "availability": "OPEN TO FULLSTACK & BACKEND ROLES",
+                "kicker_role": "FULLSTACK DEVELOPER",
+                "kicker_stack": "LARAVEL · CODEIGNITER · AI & INFRASTRUCTURE",
                 "greeting": "Hi, I'm Deva Adzny",
                 "subtitle": "Fullstack Developer",
-                "quote": "I build reliable and user-focused digital products.",
-                "my_works_button": "Explore My Work"
+                "headline_prefix": "Building fast,",
+                "headline_em": "production-ready",
+                "headline_suffix": "enterprise & AI systems.",
+                "quote": "Fullstack Developer specializing in internal HRIS, e-Finance, Asset Management, CRM, POS, and WhatsApp/AI automation systems serving 500+ enterprise users.",
+                "my_works_button": "Explore Projects",
+                "contact_button": "Contact Me",
+                "cv_button": "Download CV (PDF)",
+                "dossier_cmd_whoami": "cat profile.json",
+                "dossier_cmd_impact": "git log --stat -n 3",
+                "dossier_role": "Fullstack Developer (Laravel & CI3)",
+                "dossier_location": "DI Yogyakarta, Indonesia",
+                "dossier_edu": "B.Sc. Informatics — UPN \"Veteran\" Yogyakarta (GPA 3.52)",
+                "dossier_highlights": [
+                    "Cut finance dashboard load from 5–20s to <1s",
+                    "Shipped live 360° review (8 tables, 500+ users)",
+                    "Automated LLM + n8n + GoWA client pipelines"
+                ],
+                "dossier_status": "ACTIVE IN PRODUCTION",
+                "metrics": [
+                    {
+                        "value": "22+",
+                        "label": "Projects Shipped"
+                    },
+                    {
+                        "value": "500+",
+                        "label": "Enterprise Users"
+                    },
+                    {
+                        "value": "<1s",
+                        "label": "Finance Query Load"
+                    },
+                    {
+                        "value": "98%",
+                        "label": "CNN Model Accuracy"
+                    }
+                ],
+                "scroll_label": "SCROLL TO EXPLORE"
             },
             "about": {
-                "title": "About Me",
-                "description": "I am a Fullstack Developer with over 5 years of experience building CRM systems, Machine Learning-powered apps, and internal tools. I specialize in scalable backend architecture, clean code, and seamless user experiences.",
-                "cv" : "assets/file/Resume_deva_eng.pdf"
+                "index": "01 // BACKGROUND",
+                "title": "Built for scale, speed & maintainability",
+                "note": "Focused on measurable backend speedups, clean relational schemas, and workflows teams actually enjoy using.",
+                "description": "Fullstack Developer (Laravel & CodeIgniter) specializing in internal enterprise systems—HRIS, e-Finance, Asset Management, CRM, POS, and WhatsApp/AI automation—serving 500+ employees with fast, reliable backend architecture.",
+                "cv": "assets/file/CV_Deva_Adzany_EN.pdf",
+                "cv_link_label": "Open Full Resume (EN PDF)",
+                "principles": [
+                    {
+                        "num": "01",
+                        "title": "Query Optimization & Real Performance (5–20s → <1s)",
+                        "desc": "Replaced heavy full-table fetches with server-side DataTables, indexed MySQL/PostgreSQL queries, and lean AJAX endpoints."
+                    },
+                    {
+                        "num": "02",
+                        "title": "End-to-End Enterprise Systems for 500+ Users",
+                        "desc": "Architected 360° evaluations, annual KPI workflows, multi-entity finance revisions, WFH/leave balances, and 134+ QR asset audits."
+                    },
+                    {
+                        "num": "03",
+                        "title": "WhatsApp, AI & Production Infrastructure",
+                        "desc": "Integrated GoWA multi-device messaging, LLM + n8n lead pipelines, TensorFlow CNN classifiers, and DigitalOcean/Nginx/Cloudflare hosting."
+                    }
+                ]
             },
             "skills": {
+                "index": "02 // CAPABILITIES",
+                "title": "Technical Matrix",
+                "note": "Core production stack honed across enterprise ERPs, client portals, real-time POS, and deep learning web apps.",
                 "languages": "Programming Languages",
                 "tools": "Frameworks & Tools"
             },
+            "projects_index": "03 // PORTFOLIO",
             "projects_title": "Featured Projects",
-            "contact": "Contact Me",
-            "card_button": "View Project",
+            "projects_note": "Filter by engineering domain to inspect architecture, database design, challenges, and production outcomes.",
+            "experience_index": "04 // EXPERIENCE LOG",
+            "experience_title": "Career & Engineering Timeline",
+            "experience_note": "Chronological production record spanning enterprise HRIS/e-Finance, agency supervision, AI/POS freelance work, and REST APIs.",
+            "contact_index": "05 // CONNECT",
+            "contact": "Let's build something reliable",
+            "contact_desc": "Open to Fullstack or Backend Engineer opportunities and high-impact system architecture collaborations. Send a message directly or connect via the channels below.",
+            "contact_copy_btn": "Copy email",
+            "contact_copied": "Email copied to clipboard",
+            "terminal_contact_title": "message-dispatch.sh",
+            "terminal_contact_branch": "POST /api/send-email",
+            "card_button": "Inspect Case Study",
             "no_project_found": "No projects available in this category.",
             "form": {
                 "name": "Your Name",
@@ -35,30 +114,117 @@
                 "solution": "Solution & Impact",
                 "related": "Related Projects",
                 "collab_title": "Interested in Collaborating?",
-                "not_found": "Project Not Found"
+                "collab_desc": "Let's build fast, reliable software together. Reach out to discuss engineering roles or system architecture.",
+                "not_found": "Project Not Found",
+                "not_found_desc": "Sorry, the project you are looking for is not available or has been removed.",
+                "error_title": "Failed to Load Project Data",
+                "error_desc": "Unable to retrieve project records. Please refresh the page or return to the portfolio.",
+                "back_home": "Back to Home",
+                "images_count": "Screenshots",
+                "project_id": "Project ID",
+                "click_zoom": "Click image to inspect full resolution"
             },
-            "footer": "© 2025 Deva Adzny. All rights reserved."
+            "footer": "© 2026 Deva Adzny. Built with clean code & precision."
         },
         "id": {
-            "navbar": ["Beranda", "Tentang", "Proyek", "Kontak"],
+            "navbar": [
+                "Beranda",
+                "Tentang",
+                "Keahlian",
+                "Proyek",
+                "Pengalaman",
+                "Kontak"
+            ],
             "hero": {
+                "availability": "TERBUKA UNTUK PERAN FULLSTACK & BACKEND",
+                "kicker_role": "FULLSTACK DEVELOPER",
+                "kicker_stack": "LARAVEL · CODEIGNITER · AI & INFRASTRUKTUR",
                 "greeting": "Halo, Saya Deva Adzny",
                 "subtitle": "Fullstack Developer",
-                "quote": "Saya membangun produk digital dan berfokus pada pengalaman pengguna.",
-                "my_works_button": "Lihat Portofolio"
+                "headline_prefix": "Membangun sistem",
+                "headline_em": "enterprise & AI",
+                "headline_suffix": "yang cepat dan andal.",
+                "quote": "Fullstack Developer spesialis sistem internal perusahaan—HRIS, e-Finance, manajemen aset, CRM, POS, dan automasi WhatsApp/AI untuk 500+ karyawan.",
+                "my_works_button": "Lihat Portofolio",
+                "contact_button": "Hubungi Saya",
+                "cv_button": "Unduh CV (PDF)",
+                "dossier_cmd_whoami": "cat profile.json",
+                "dossier_cmd_impact": "git log --stat -n 3",
+                "dossier_role": "Fullstack Developer (Laravel & CI3)",
+                "dossier_location": "DI Yogyakarta, Indonesia",
+                "dossier_edu": "S1 Informatika — UPN \"Veteran\" Yogyakarta (IPK 3,52)",
+                "dossier_highlights": [
+                    "Pangkas muat dashboard keuangan 5–20 detik ke <1 detik",
+                    "Rilis evaluasi 360° aktif (8 tabel, 500+ karyawan)",
+                    "Otomasi lead LLM + n8n + WhatsApp API GoWA"
+                ],
+                "dossier_status": "AKTIF DI PRODUKSI",
+                "metrics": [
+                    {
+                        "value": "22+",
+                        "label": "Proyek Selesai"
+                    },
+                    {
+                        "value": "500+",
+                        "label": "Pengguna Sistem"
+                    },
+                    {
+                        "value": "<1d",
+                        "label": "Muat Query Keuangan"
+                    },
+                    {
+                        "value": "98%",
+                        "label": "Akurasi Model CNN"
+                    }
+                ],
+                "scroll_label": "GULIR UNTUK EKSPLORASI"
             },
             "about": {
-                "title": "Tentang Saya",
-                "description": "Saya adalah Pengembang Fullstack dengan lebih dari 5 tahun pengalaman membangun CRM, aplikasi Machine Learning, dan aplikasi internal. Saya berfokus pada arsitektur backend yang skalabel, clean code, dan pengalaman pengguna yang optimal.",
-                "cv" : "assets/file/Resume_deva_ind.pdf"
+                "index": "01 // LATAR BELAKANG",
+                "title": "Dirancang untuk kecepatan, skala & keandalan",
+                "note": "Berfokus pada optimasi query terukur, skema database relasional yang bersih, dan alur kerja yang dipakai harian di produksi.",
+                "description": "Fullstack Developer (Laravel & CodeIgniter) yang membangun dan mengoptimalkan sistem internal perusahaan—HRIS, e-Finance, manajemen aset, CRM, POS, dan automasi WhatsApp/AI—untuk perusahaan berskala 500+ karyawan.",
+                "cv": "assets/file/CV_Deva_Adzany_ID.pdf",
+                "cv_link_label": "Buka CV Lengkap (PDF ID)",
+                "principles": [
+                    {
+                        "num": "01",
+                        "title": "Optimasi Query & Performa Nyata (5–20 detik → <1 detik)",
+                        "desc": "Mengganti load penuh yang lambat menjadi server-side DataTables, query MySQL/PostgreSQL terindeks, dan endpoint AJAX yang ringan."
+                    },
+                    {
+                        "num": "02",
+                        "title": "Sistem Internal Enterprise untuk 500+ Karyawan",
+                        "desc": "Merancang evaluasi 360°, penilaian tahunan PKK, mesin revisi keuangan 2 entitas, izin WFH/cuti, hingga audit 134+ aset QR."
+                    },
+                    {
+                        "num": "03",
+                        "title": "Automasi WhatsApp, AI & Infrastruktur Produksi",
+                        "desc": "Mengintegrasikan WhatsApp API GoWA multi-device, pipeline lead LLM + n8n, klasifikasi citra TensorFlow, serta VPS Nginx/Cloudflare."
+                    }
+                ]
             },
             "skills": {
+                "index": "02 // KEAHLIAN TEKNIS",
+                "title": "Matriks Teknologi",
+                "note": "Stack inti produksi yang terbukti di sistem ERP/HRIS perusahaan, CRM klien, kasir real-time, dan aplikasi Machine Learning.",
                 "languages": "Bahasa Pemrograman",
                 "tools": "Framework & Tools"
             },
+            "projects_index": "03 // PORTOFOLIO",
             "projects_title": "Proyek Unggulan",
-            "contact": "Hubungi Saya",
-            "card_button": "Lihat Proyek",
+            "projects_note": "Pilih kategori untuk meninjau arsitektur, desain database, tantangan teknis, dan dampak sistem di produksi.",
+            "experience_index": "04 // REKAM JEJAK",
+            "experience_title": "Pengalaman Kerja & Teknikal",
+            "experience_note": "Riwayat pengembangan sistem produksi dari enterprise HRIS/e-Finance, supervisi agensi, proyek AI/POS, hingga integrasi API.",
+            "contact_index": "05 // KONTAK",
+            "contact": "Mari bangun sistem yang berdampak",
+            "contact_desc": "Terbuka untuk peluang Fullstack atau Backend Engineer serta kolaborasi arsitektur sistem. Kirim pesan langsung atau hubungi lewat kanal di bawah.",
+            "contact_copy_btn": "Salin email",
+            "contact_copied": "Email disalin ke clipboard",
+            "terminal_contact_title": "kirim-pesan.sh",
+            "terminal_contact_branch": "POST /api/send-email",
+            "card_button": "Lihat Studi Kasus",
             "no_project_found": "Tidak ada proyek pada kategori ini.",
             "form": {
                 "name": "Nama Anda",
@@ -74,12 +240,19 @@
                 "solution": "Solusi & Dampak",
                 "related": "Proyek Terkait",
                 "collab_title": "Ingin Berkolaborasi?",
-                "not_found": "Proyek Tidak Ditemukan"
+                "collab_desc": "Mari wujudkan sistem digital yang cepat dan andal bersama saya. Hubungi sekarang untuk diskusi lebih lanjut.",
+                "not_found": "Proyek Tidak Ditemukan",
+                "not_found_desc": "Maaf, proyek yang Anda cari tidak tersedia atau telah dihapus.",
+                "error_title": "Gagal Memuat Data Proyek",
+                "error_desc": "Data proyek tidak dapat dimuat. Silakan muat ulang halaman atau kembali ke beranda.",
+                "back_home": "Kembali ke Beranda",
+                "images_count": "Tangkapan Layar",
+                "project_id": "ID Proyek",
+                "click_zoom": "Klik gambar untuk memperbesar resolusi penuh"
             },
-            "footer": "© 2025 Deva Adzny. Hak cipta dilindungi."
+            "footer": "© 2026 Deva Adzny. Dibangun dengan kode bersih & presisi."
         }
     },
-
     "skills": {
         "languages": [
             "PHP",
@@ -91,15 +264,86 @@
         ],
         "tools": [
             "Laravel",
+            "CodeIgniter 3",
+            "MySQL",
+            "PostgreSQL",
+            "Redis",
+            "WebSocket",
+            "REST API & AJAX",
+            "jQuery DataTables",
             "Bootstrap",
-            "Git & GitHub",
+            "GoWA (WhatsApp API)",
+            "n8n",
             "Docker",
-            "TensorFlow",
-            "Keras",
-            "PostgreSQL"
+            "Nginx & Cloudflare",
+            "TensorFlow & Keras",
+            "Git & GitHub"
+        ],
+        "groups": [
+            {
+                "num": "01",
+                "title": {
+                    "en": "Backend & Architecture",
+                    "id": "Backend & Arsitektur"
+                },
+                "items": [
+                    "PHP",
+                    "Laravel",
+                    "CodeIgniter 3",
+                    "REST API & AJAX",
+                    "RBAC",
+                    "WebSocket",
+                    "Query Optimization"
+                ]
+            },
+            {
+                "num": "02",
+                "title": {
+                    "en": "Database & Data",
+                    "id": "Database & Data"
+                },
+                "items": [
+                    "MySQL",
+                    "PostgreSQL",
+                    "Redis",
+                    "jQuery DataTables",
+                    "Relational Schema Design",
+                    "SQL"
+                ]
+            },
+            {
+                "num": "03",
+                "title": {
+                    "en": "Frontend & Automation",
+                    "id": "Frontend & Automasi"
+                },
+                "items": [
+                    "JavaScript",
+                    "HTML5/CSS3",
+                    "Bootstrap 5",
+                    "GoWA (WhatsApp API)",
+                    "n8n",
+                    "WordPress"
+                ]
+            },
+            {
+                "num": "04",
+                "title": {
+                    "en": "AI/ML & Infrastructure",
+                    "id": "AI/ML & Infrastruktur"
+                },
+                "items": [
+                    "Python",
+                    "TensorFlow & Keras",
+                    "LLM Pipelines",
+                    "Docker",
+                    "Nginx & Cloudflare",
+                    "DigitalOcean VPS",
+                    "Git & GitHub"
+                ]
+            }
         ]
     },
-
     "projects": [
         {
             "id": 1,
@@ -164,8 +408,8 @@
                 "EfficientNetV2S"
             ],
             "images": [
-                "/assets/img/beef classification/1.jpg",
-                "/assets/img/beef classification/2.jpg"
+                "assets/img/beef classification/1.jpg",
+                "assets/img/beef classification/2.jpg"
             ]
         },
         {
@@ -196,8 +440,8 @@
                 "Xception"
             ],
             "images": [
-                "/assets/img/eye classification/1.png",
-                "/assets/img/eye classification/2.png"
+                "assets/img/eye classification/1.png",
+                "assets/img/eye classification/2.png"
             ]
         },
         {
@@ -227,8 +471,8 @@
                 "JavaScript"
             ],
             "images": [
-                "/assets/img/cafe/1.png",
-                "/assets/img/cafe/2.png"
+                "assets/img/cafe/1.png",
+                "assets/img/cafe/2.png"
             ]
         },
         {
@@ -262,7 +506,7 @@
                 "assets/img/cv/2.png"
             ]
         },
-         {
+        {
             "id": 6,
             "category": "Web Application",
             "title": {
@@ -281,7 +525,13 @@
                 "en": "Developed an integrated full-stack CRM platform using Laravel, MySQL, Bootstrap, and REST APIs. The system centralizes sales processes, cross-department communication, project tracking, and document management in one platform. It includes a complete ERD, automated workflows, role-based dashboards, and real-time monitoring features to ensure smooth coordination and reduce communication errors.",
                 "id": "Membangun platform CRM terintegrasi menggunakan Laravel, MySQL, Bootstrap, dan REST API. Sistem ini memusatkan proses sales, komunikasi antar departemen, pelacakan proyek, dan manajemen dokumen dalam satu platform. Di dalamnya terdapat ERD lengkap, workflow otomatis, dashboard berbasis role, serta fitur monitoring real-time untuk memastikan koordinasi berjalan lancar dan mengurangi kesalahan komunikasi."
             },
-            "tools": ["Laravel", "MySQL", "Bootstrap", "JavaScript", "REST API"],
+            "tools": [
+                "Laravel",
+                "MySQL",
+                "Bootstrap",
+                "JavaScript",
+                "REST API"
+            ],
             "images": [
                 "assets/img/tracking_project/pic_1.png",
                 "assets/img/tracking_project/pic_2.png",
@@ -311,7 +561,13 @@
                 "en": "Developed a full project tracking system using Laravel, MySQL, Bootstrap, and REST APIs. The platform displays key project details, progress logs, documentation links, payment history, and a client rating feature. Designed with role-based views and real-time updates to ensure transparency between clients, vendors, and internal teams.",
                 "id": "Membangun sistem pelacakan proyek menggunakan Laravel, MySQL, Bootstrap, dan REST API. Platform menampilkan detail proyek, riwayat progres, tautan dokumentasi, riwayat pembayaran, serta fitur rating dari klien. Dirancang dengan tampilan berbasis role dan update real-time untuk memastikan transparansi antara klien, vendor, dan tim internal."
             },
-            "tools": ["Laravel", "MySQL", "Bootstrap", "JavaScript", "REST API"],
+            "tools": [
+                "Laravel",
+                "MySQL",
+                "Bootstrap",
+                "JavaScript",
+                "REST API"
+            ],
             "images": [
                 "assets/img/client_review/0.png",
                 "assets/img/client_review/1.png",
@@ -452,8 +708,8 @@
                 "Laravel Deployment Stack"
             ],
             "images": [
-                "/images/projects/infrastructure-digitalocean.webp",
-                "/images/projects/domain-routing-setup.webp"
+                "assets/img/infrastructure/1.svg",
+                "assets/img/infrastructure/2.svg"
             ]
         },
         {
@@ -494,13 +750,12 @@
                 "Role & Permission System"
             ],
             "images": [
-                "/assets/img/sla/1.png",
-                "/assets/img/sla/2.png",
-                "/assets/img/sla/3.png",
-                "/assets/img/sla/4.png"
+                "assets/img/sla/1.png",
+                "assets/img/sla/2.png",
+                "assets/img/sla/3.png",
+                "assets/img/sla/4.png"
             ]
         },
-
         {
             "id": 13,
             "category": "Website Development (Prototype)",
@@ -533,7 +788,7 @@
                 "UI Prototyping"
             ],
             "images": [
-                "assets/img/banyumili/1.png",  
+                "assets/img/banyumili/1.png",
                 "assets/img/banyumili/2.png",
                 "assets/img/banyumili/3.png"
             ]
@@ -609,8 +864,391 @@
                 "assets/img/bagaskara_compro/3.png",
                 "assets/img/bagaskara_compro/4.png"
             ]
+        },
+        {
+            "id": 16,
+            "category": "Fullstack Development",
+            "title": {
+                "en": "Multi-Store Dynamic Form & WhatsApp Automation System (Laravel + GoWA)",
+                "id": "Sistem Form Dinamis Multi-Store & Automasi WhatsApp (Laravel + GoWA)"
+            },
+            "short_description": {
+                "en": "A fullstack customer form builder and multi-store QR management platform integrated with GoWA WhatsApp API for automated multi-device WhatsApp and email notifications, complete with response tracking and Excel export.",
+                "id": "Platform fullstack pembuat form pelanggan dinamis dan manajemen QR multi-store yang terintegrasi dengan GoWA WhatsApp API untuk notifikasi WhatsApp multi-device & email otomatis, lengkap dengan monitoring respons dan export Excel."
+            },
+            "problem": {
+                "en": "Managing customer forms across multiple retail stores required a flexible way to customize fields, link each store to its own WhatsApp number, and send instant automated confirmations (text and images) without relying on costly third-party WhatsApp Business providers. Teams also needed a centralized dashboard to generate printable QR codes per store and export customer submissions for reporting.",
+                "id": "Pengelolaan form pelanggan di berbagai toko membutuhkan sistem yang fleksibel untuk mengkustomisasi field, menghubungkan setiap toko dengan nomor WhatsApp masing-masing, serta mengirim konfirmasi otomatis (teks maupun gambar) secara instan tanpa bergantung pada layanan pihak ketiga yang mahal. Tim juga memerlukan dashboard terpusat untuk menghasilkan QR Code siap cetak per toko dan mengekspor data pelanggan untuk pelaporan."
+            },
+            "solution": {
+                "en": "Built an end-to-end Laravel web application integrated with GoWA (WhatsApp API v8.3.1) supporting multi-device pairing and synchronization. Developed a dynamic form builder with 9 configurable input types (Text, Number, Email, Phone, Date, Textarea, Radio, Checkbox, Dropdown), sort ordering, and required-field controls. Implemented Form-Store Connections that automatically generate unique URLs and downloadable QR codes, dynamic template variables ({customer_name}, {store_name}, {form_name}, {submission_data}) for automated WhatsApp (text/image/caption) and email notifications, plus a filterable Responses dashboard with advanced Excel export.",
+                "id": "Membangun aplikasi web Laravel end-to-end yang terintegrasi dengan GoWA (WhatsApp API v8.3.1) dengan dukungan pairing dan sinkronisasi multi-device. Mengembangkan dynamic form builder dengan 9 tipe input (Text, Number, Email, Phone, Date, Textarea, Radio, Checkbox, Dropdown), pengaturan urutan field, dan validasi wajib isi. Mengimplementasikan Form-Store Connections yang otomatis menghasilkan URL unik serta QR Code siap unduh, template notifikasi WhatsApp (teks, gambar, dan caption) serta email dengan variabel dinamis ({customer_name}, {store_name}, {form_name}, {submission_data}), serta dashboard Responses dengan filter dan export Excel lanjutan."
+            },
+            "tools": [
+                "Laravel",
+                "PHP",
+                "GoWA (WhatsApp API)",
+                "MySQL",
+                "REST API",
+                "WebSocket",
+                "QR Code Generator",
+                "Excel Export",
+                "JavaScript"
+            ],
+            "images": [
+                "assets/img/laravel_gowa/1.jpeg",
+                "assets/img/laravel_gowa/2.jpeg",
+                "assets/img/laravel_gowa/3.jpeg",
+                "assets/img/laravel_gowa/4.jpeg",
+                "assets/img/laravel_gowa/5.jpeg",
+                "assets/img/laravel_gowa/6.jpeg",
+                "assets/img/laravel_gowa/7.jpeg"
+            ]
+        },
+        {
+            "id": 17,
+            "category": "Fullstack Development",
+            "title": {
+                "en": "GA Asset Management & Bulk QR Labeling System",
+                "id": "Sistem Manajemen Aset GA & Cetak Label QR Massal"
+            },
+            "short_description": {
+                "en": "Built an end-to-end General Affair physical asset management platform featuring a dark-mode analytics dashboard, automatic FA numbering, dynamic asset specifications, employee assignment tracking, and bulk QR code label printing with configurable column layouts.",
+                "id": "Membangun platform manajemen aset fisik General Affair secara end-to-end dengan dashboard analitik dark-mode, penomoran FA otomatis, spesifikasi aset dinamis, pelacakan penggunaan oleh karyawan, serta cetak label QR Code massal dengan pengaturan layout kolom."
+            },
+            "problem": {
+                "en": "Company physical assets (IT hardware, office equipment, vehicles, and safes) were difficult to audit across multiple divisions and locations. General Affair, HR, and IT teams needed a centralized system to track asset conditions, standardize FA numbering, record employee assignments, and print aligned QR sticker labels for physical tagging.",
+                "id": "Inventaris aset fisik perusahaan (perangkat IT, peralatan kantor, kendaraan, hingga brankas) sulit diaudit di berbagai divisi dan lokasi. Tim General Affair, HR, dan IT membutuhkan sistem terpusat untuk memantau kondisi aset, menstandarkan nomor FA, mencatat pemakaian aset oleh karyawan, serta mencetak stiker label QR secara presisi."
+            },
+            "solution": {
+                "en": "Designed and developed the GA Asset module from scratch on CodeIgniter 3 and MySQL with isolated authentication and role guidance for GA, HR, and IT. Built an executive dashboard displaying real-time totals (Total, In Use, Available, Damaged) and recent activity logs, multi-filter asset directory (Status, Category, Division, Location), full asset registration with auto-generated FA numbers, dynamic key-value specifications, multi-format photo/document uploads, and a Bulk QR Print engine supporting configurable column layouts and starting-column offsets.",
+                "id": "Merancang dan membangun modul GA Asset dari awal menggunakan CodeIgniter 3 dan MySQL dengan autentikasi terisolasi serta pembagian peran GA, HR, dan IT. Membangun dashboard ringkasan real-time (Total Aset, Sedang Dipakai, Available, Rusak) dan log aktivitas terbaru, daftar aset dengan filter multi-kriteria (Status, Kategori, Divisi, Lokasi), form tambah aset dengan nomor FA otomatis, spesifikasi key-value dinamis, upload dokumentasi, serta fitur Cetak QR Massal dengan pengaturan jumlah kolom dan posisi kolom awal cetak."
+            },
+            "tools": [
+                "PHP",
+                "CodeIgniter 3",
+                "MySQL",
+                "JavaScript",
+                "Bootstrap",
+                "jQuery DataTables",
+                "QR Code Generator"
+            ],
+            "images": [
+                "assets/img/magran_asset_ga/1.jpeg",
+                "assets/img/magran_asset_ga/2.jpeg",
+                "assets/img/magran_asset_ga/3.png",
+                "assets/img/magran_asset_ga/4.jpeg"
+            ]
+        },
+        {
+            "id": 18,
+            "category": "Fullstack Development",
+            "title": {
+                "en": "Cross-Module Asset Request & Handover Integration (HRIS × Asset GA)",
+                "id": "Integrasi Request & Serah Terima Aset (MAGNET HRIS × Asset GA)"
+            },
+            "short_description": {
+                "en": "Integrated the MAGNET HRIS employee portal with the Asset GA module to automate end-to-end asset requests, GA approvals, unit assignments, and digital employee handover confirmations via interactive dashboard popup notifications.",
+                "id": "Menghubungkan portal karyawan MAGNET HRIS dengan modul Asset GA untuk mengotomatisasi alur pengajuan aset, persetujuan tim GA, penugasan unit, hingga konfirmasi serah terima digital karyawan melalui notifikasi popup dashboard."
+            },
+            "problem": {
+                "en": "Employee asset requests and handovers were previously handled informally across HR and General Affair, causing unrecorded unit transfers, unclear request status, and no digital proof that an employee had received and verified the condition of an assigned asset.",
+                "id": "Pengajuan dan serah terima aset karyawan sebelumnya berjalan terpisah antara HR dan General Affair, sehingga perpindahan unit sering tidak terdokumentasi rapi, status permintaan sulit dipantau, dan tidak ada konfirmasi digital dari karyawan penerima atas kondisi aset."
+            },
+            "solution": {
+                "en": "Engineered a seamless cross-module workflow connecting HRIS (Request Aset Karyawan) with Asset GA. Built a searchable employee request modal supporting 500+ employees with quick self-selection, category/specification inputs, and multi-stage status tabs (Pending, Approved, Waiting Handover, Received, Rejected, Cancelled) with creator tracking. Implemented an automatic dashboard handover notification popup prompting assigned employees to Accept or Reject incoming units and record condition status digitally.",
+                "id": "Membangun alur integrasi lintas modul antara HRIS (Request Aset Karyawan) dan Asset GA. Mengembangkan modal pengajuan aset dengan pencarian 500+ karyawan berdasarkan nama/NIK, tombol cepat 'Gunakan Akun Saya', input spesifikasi & alasan, serta tab pelacakan status lengkap (Menunggu, Disetujui, Menunggu Diterima, Sudah Diterima, Ditolak, Dibatalkan) berikut pelacakan pembuat request. Menambahkan popup Notifikasi Serah Terima Aset otomatis di dashboard HRIS agar karyawan penerima dapat langsung mengonfirmasi Terima/Tolak beserta kondisi unit secara digital."
+            },
+            "tools": [
+                "PHP",
+                "CodeIgniter 3",
+                "MySQL",
+                "JavaScript",
+                "AJAX",
+                "Bootstrap",
+                "Cross-Module Integration"
+            ],
+            "images": [
+                "assets/img/magran_asset_hris/1.jpeg",
+                "assets/img/magran_asset_hris/2.jpeg",
+                "assets/img/magran_asset_hris/3.jpeg"
+            ]
+        },
+        {
+            "id": 19,
+            "category": "Web Application",
+            "title": {
+                "en": "Annual Employee Performance Evaluation System (PKK / KPI)",
+                "id": "Sistem Penilaian Kinerja Karyawan Tahunan (PKK / KPI)"
+            },
+            "short_description": {
+                "en": "Developed and enhanced the annual Employee Performance Review (PKK) module in MAGNET HRIS featuring AJAX-based evaluation session initialization, auto-filled superior lookup, structured KPI & 10-indicator attitude scoring, blank form printing, and built-in workflow documentation.",
+                "id": "Mengembangkan dan menyempurnakan modul Penilaian Kinerja Karyawan Tahunan (PKK) di MAGNET HRIS dengan inisialisasi sesi evaluasi berbasis modal AJAX, deteksi atasan langsung otomatis, penilaian KPI & 10 indikator sikap kerja, cetak form kosong, serta dokumentasi alur kerja terintegrasi."
+            },
+            "problem": {
+                "en": "Annual employee evaluations required strict confidentiality, clear coordination between HR, employees, and direct superiors, and consistent scoring across KPIs, attendance/discipline, and work attitude—without manual spreadsheet errors or broken pagination across yearly records.",
+                "id": "Evaluasi kinerja tahunan karyawan membutuhkan kerahasiaan akses yang ketat, koordinasi yang jelas antara HR, karyawan, dan atasan langsung, serta konsistensi perhitungan skor KPI, kedisiplinan, dan sikap kerja tanpa risiko kesalahan rekap manual."
+            },
+            "solution": {
+                "en": "Enhanced the PKK evaluation module with a filterable Performance Reviews List (by employee, ID, superior, and period), an AJAX modal for HR/Super Admin to initialize annual evaluation sessions with automatic superior lookup and live employee profile previews, parallel evaluation workflow (HR Discipline & Attendance 10%, Employee self-input, and Superior scoring), automated final score calculation, yearly archiving, printable blank forms, and an in-app visual workflow guide.",
+                "id": "Menyempurnakan modul PKK dengan daftar evaluasi yang dapat difilter (nama, ID, atasan, periode), modal AJAX bagi HR/Super Admin untuk membuat sesi penilaian tahunan lengkap dengan pengisian atasan langsung otomatis dan ringkasan profil karyawan, alur pengisian paralel (HR Discipline & Attendance 10%, Karyawan, dan Atasan), kalkulasi skor akhir otomatis, arsip tahunan, cetak form kosong, serta halaman dokumentasi dan flowchart alur kerja di dalam aplikasi."
+            },
+            "tools": [
+                "PHP",
+                "CodeIgniter 3",
+                "MySQL",
+                "JavaScript",
+                "AJAX",
+                "Bootstrap",
+                "Role-Based Access Control"
+            ],
+            "images": [
+                "assets/img/magran_hris_pkk/1.jpeg",
+                "assets/img/magran_hris_pkk/2.jpeg",
+                "assets/img/magran_hris_pkk/3.jpeg"
+            ]
+        },
+        {
+            "id": 20,
+            "category": "Web Application",
+            "title": {
+                "en": "360-Degree Multi-Rater Performance Review System (HRIS 360)",
+                "id": "Sistem Penilaian Kinerja 360 Derajat (HRIS Review 360)"
+            },
+            "short_description": {
+                "en": "Designed and deployed a live production 360-degree performance evaluation module in MAGNET HRIS supporting five evaluation perspectives, 8 normalized MySQL tables, 14 bilingual indicators, weighted final grade calculation, and multi-role HRD monitoring.",
+                "id": "Merancang dan men-deploy modul evaluasi kinerja 360 derajat di produksi MAGNET HRIS yang mendukung lima sudut pandang penilai, 8 tabel relasional MySQL, 14 indikator dwibahasa, perhitungan nilai akhir terbobot, serta monitoring HRD lintas peran."
+            },
+            "problem": {
+                "en": "Single-superior evaluations did not fully capture cross-team collaboration and interpersonal behavior. HR needed a structured 360-degree feedback system where Self, Superior, Peers, Subordinates, and HRD Attendance Discipline contribute to a unified, weighted final grade with clear status visibility.",
+                "id": "Penilaian satu arah dari atasan belum cukup menggambarkan kolaborasi lintas tim dan perilaku interpersonal karyawan. Tim HR membutuhkan sistem evaluasi 360 derajat terstruktur yang menggabungkan penilaian Diri Sendiri, Atasan, Rekan Sejajar, Bawahan, dan Disipliner Absensi HRD menjadi satu nilai akhir terbobot dengan pemantauan progres yang jelas."
+            },
+            "solution": {
+                "en": "Architected 8 normalized MySQL tables (hris_360_*) and built the full 360 Review module from database seeding to live production deployment. Implemented a role-aware dashboard with summary counters (Self-Review, Superior, Pending Peers, Completed) and tabs (My Forms, My Team, HRD Monitoring), an assignment modal to select multiple Peers and Subordinates by name/NIK, a clean interactive 1–5 scoring form covering 8 Work Attitude and 6 Interpersonal bilingual indicators plus qualitative notes, and a weighted scoring engine (Main Tasks 60%, Attitude 20%, Interpersonal 10%, Discipline 10%) with digital career recommendations.",
+                "id": "Merancang 8 tabel relasional MySQL (hris_360_*) dan membangun modul Review 360 secara penuh hingga aktif di produksi. Mengimplementasikan dashboard berbasis peran dengan ringkasan status (Self-Review, Menunggu Atasan, Tugas Peer Pending, Review Selesai) dan tab (Form Saya, Tim Saya, Monitoring HRD), modal penunjukan multi-penilai Rekan Kerja (Peers) & Bawahan (Subordinates), form penilaian interaktif skala 1–5 untuk 8 indikator Sikap Kerja & 6 indikator Hubungan Antar Manusia dwibahasa beserta catatan kualitatif, serta mesin kalkulasi nilai akhir terbobot (Tugas Utama 60%, Sikap 20%, Interpersonal 10%, Disiplin 10%) dan rekomendasi karir digital."
+            },
+            "tools": [
+                "PHP",
+                "CodeIgniter 3",
+                "MySQL",
+                "JavaScript",
+                "AJAX",
+                "Bootstrap",
+                "Database Design"
+            ],
+            "images": [
+                "assets/img/magran_hris_360/1.jpeg",
+                "assets/img/magran_hris_360/2.jpeg",
+                "assets/img/magran_hris_360/3.jpeg"
+            ]
+        },
+        {
+            "id": 21,
+            "category": "Web Application",
+            "title": {
+                "en": "MAGNET HRIS Optimization, WFH Self-Service & System Maintenance",
+                "id": "Optimasi, Layanan Mandiri WFH & Pemeliharaan Sistem MAGNET HRIS"
+            },
+            "short_description": {
+                "en": "Optimized HRIS data fetching, filtering, and backend reliability across employee attendance, WFH self-service, leave management, attendance maps, payroll mapping, and dashboard monitoring notifications for daily company-wide HR operations.",
+                "id": "Mengoptimalkan pengambilan data, filtering, dan keandalan backend MAGNET HRIS pada fitur presensi, pengajuan izin WFH mandiri, sistem cuti, map absensi, mapping payroll, serta notifikasi monitoring dashboard untuk operasional HR harian."
+            },
+            "problem": {
+                "en": "As company-wide HRIS usage grew, teams faced slow HR data retrieval, broken pagination and filtering on WFH history, attendance map location issues, leave balance inconsistencies, payroll mapping adjustments, and recurring operational support requests caused by both system bugs and user input faults.",
+                "id": "Seiring meningkatnya penggunaan HRIS di seluruh perusahaan, tim menghadapi kendala kecepatan muat data HR, bug pagination dan filter pada riwayat WFH, masalah tampilan/koordinat map absensi, ketidakkonsistenan saldo cuti, kebutuhan penyesuaian mapping payroll, serta permintaan dukungan operasional akibat bug sistem maupun user fault."
+            },
+            "solution": {
+                "en": "Optimized database queries and GET/POST request processing tailored specifically to HRIS datasets (attendance, WFH, leave, overtime, shifts, and announcements). Refined the WFH self-service submission flow with automatic shift detection, supervisor chat-proof upload validation, and period-filtered history pagination; fixed attendance map issues; refactored leave/time-off logic; updated employee payroll field structure and naming mappings; added dashboard monitoring notifications; and resolved daily HR tickets cleanly.",
+                "id": "Mengoptimalkan query database dan pemrosesan request GET/POST khusus data HRIS (absensi, WFH, cuti, lembur, shift, dan pengumuman). Menyempurnakan alur pengajuan izin WFH mandiri dengan deteksi jadwal shift otomatis, validasi upload bukti chat atasan, serta perbaikan pagination & filter riwayat WFH; memperbaiki bug map absensi; membenahi logika sistem & saldo cuti; menyesuaikan struktur field & mapping nama payroll; menambahkan notifikasi monitoring dashboard; serta menyelesaikan berbagai bug dan permintaan koreksi user."
+            },
+            "tools": [
+                "PHP",
+                "CodeIgniter 3",
+                "MySQL",
+                "JavaScript",
+                "AJAX",
+                "Query Optimization",
+                "Bootstrap"
+            ],
+            "images": [
+                "assets/img/magran_hris/1.jpeg",
+                "assets/img/magran_hris/2.jpeg"
+            ]
+        },
+        {
+            "id": 22,
+            "category": "Web Application",
+            "title": {
+                "en": "MAGNET e-Finance Optimization, Complex Workflow & Revision Engine",
+                "id": "Optimasi Alur Keuangan Kompleks & Revision Engine MAGNET e-Finance"
+            },
+            "short_description": {
+                "en": "Optimized database reload speed, complex GET/POST request pipelines, and live data integrity for MAGNET e-Finance covering SPB, PO, SPD, Reimbursement, LPJ, multi-tier director approvals, Accounting access controls, and controlled transaction revision tools.",
+                "id": "Mengoptimalkan kecepatan reload database, alur request GET/POST kompleks, dan integritas data live pada MAGNET e-Finance yang mencakup SPB, PO, SPD, Reimbursement, LPJ, approval direktur berjenjang, kontrol akses Accounting, serta modul revisi transaksi."
+            },
+            "problem": {
+                "en": "MAGNET e-Finance manages complex cross-department financial workflows spanning requesters, Purchasing/IRM, Managers, Directors, Finance, and Accounting (PAW/PMW). Heavy database queries slowed dashboard reloads and AJAX/POST operations, duplicate records risked data integrity in production, and frequent operational revisions (status rollbacks, UM/Biaya changes, LPJ rows, and tax/nominal corrections) required safe, trackable tooling instead of error-prone manual edits.",
+                "id": "MAGNET e-Finance mengelola alur keuangan lintas departemen yang kompleks mulai dari pemohon, Purchasing/IRM, Manager, Direktur, Finance, hingga Accounting (PAW/PMW). Query database yang berat memperlambat waktu reload dashboard dan proses AJAX/POST, risiko duplikasi data transaksi di produksi perlu dicegah, serta tingginya kebutuhan revisi operasional (rollback SPD, koreksi UM/Biaya, baris LPJ, pajak/nominal) membutuhkan modul revisi yang aman dan terlacak."
+            },
+            "solution": {
+                "en": "Optimized database queries, page reload performance, server-side DataTables, and GET/POST/AJAX data processing across SPB, PO, SPD, Reimbursement, and LPJ flows. Implemented live data deduplication checkpoints, custom director-approval and signature routes for purchasing/tax SPDs, entity-based Accounting access controls (PAW/PMW), SPD & Reimbursement user trackers, and dedicated Revision Engine tools (Edit Transaction Revision, SPD Rollback & Forward Override, UM/Biaya & LPJ Row Corrections) while resolving critical dashboard session, upload form, and print audit bugs.",
+                "id": "Mengoptimalkan query database, kecepatan reload halaman, server-side DataTables, serta pengolahan data request GET/POST/AJAX pada seluruh alur SPB, PO, SPD, Reimbursement, dan LPJ hingga Accounting. Menerapkan checkpoint deduplikasi data live, jalur approval khusus & tanda tangan direktur pada SPD Pembelian/Pajak, pembagian hak akses Accounting PAW/PMW, SPD & Reimburse Tracker per user, serta modul Revision Engine (Edit Transaksi Revision, SPD Rollback & Forward Override, Koreksi UM/Biaya & Row LPJ) sekaligus menuntaskan berbagai bug kritis dan permintaan koreksi akibat bug maupun user fault."
+            },
+            "tools": [
+                "PHP",
+                "CodeIgniter 3",
+                "MySQL",
+                "JavaScript",
+                "AJAX",
+                "jQuery DataTables",
+                "Database Optimization"
+            ],
+            "images": [
+                "assets/img/magran_efince/1.jpeg"
+            ]
         }
-
-
+    ],
+    "experience": [
+        {
+            "date": {
+                "en": "April 2026 – Present",
+                "id": "April 2026 – Sekarang"
+            },
+            "role": {
+                "en": "Fullstack Developer",
+                "id": "Fullstack Developer"
+            },
+            "company": "MAGRAN LIVING (PT Panca Anugrah Wisesa Tbk)",
+            "summary": {
+                "en": "Build and optimize internal e-Finance, HRIS, 360° Evaluation, PKK, and QR Asset Management systems for a 500+ employee enterprise.",
+                "id": "Membangun dan mengoptimalkan sistem internal e-Finance, HRIS, Evaluasi 360°, PKK, serta Manajemen Aset QR untuk 500+ karyawan."
+            },
+            "highlights": {
+                "en": [
+                    "Cut finance dashboard load times from 5–20s to <1s via server-side DataTables and MySQL query optimization.",
+                    "Architected live 360° evaluations (8 MySQL tables, 500+ employees), AJAX annual PKK reviews, and 2-entity finance revision/rollback.",
+                    "Built 134+ QR asset inventory integrated with HRIS requests and fixed WFH, attendance, leave balance, and payroll workflows."
+                ],
+                "id": [
+                    "Memangkas waktu muat dashboard keuangan dari 5–20 detik ke <1 detik melalui server-side DataTables dan optimasi query MySQL.",
+                    "Merancang evaluasi 360° aktif (8 tabel MySQL, 500+ karyawan), PKK tahunan via AJAX, serta mesin revisi/rollback keuangan 2 entitas.",
+                    "Membangun inventaris 134+ aset QR terintegrasi HRIS dan memperbaiki alur WFH, absensi, saldo cuti, serta mapping payroll."
+                ]
+            },
+            "tags": [
+                "PHP",
+                "CodeIgniter 3",
+                "MySQL",
+                "AJAX",
+                "jQuery DataTables",
+                "Bootstrap",
+                "QR Code"
+            ]
+        },
+        {
+            "date": {
+                "en": "March 2025 – November 2025",
+                "id": "Maret 2025 – November 2025"
+            },
+            "role": {
+                "en": "Fullstack Developer & System Supervisor",
+                "id": "Fullstack Developer & System Supervisor"
+            },
+            "company": "GEO SANTARA",
+            "summary": {
+                "en": "Led architecture of client CRM, RBAC task management, SEO platforms, AI lead automation, and multi-VPS production hosting.",
+                "id": "Memimpin pengembangan CRM klien, manajemen tugas RBAC, portal SEO, automasi lead AI, serta infrastruktur VPS produksi."
+            },
+            "highlights": {
+                "en": [
+                    "Built a Laravel CRM and real-time project tracking portal for 50+ active clients alongside an RBAC task manager with SLA tracking.",
+                    "Supervised geosantaraindo.com rebuild, WordPress SEO news hub, and LLM + n8n + PostgreSQL lead automation (hours to seconds reply).",
+                    "Managed DigitalOcean & IDCloudHost VPS, Nginx, Cloudflare DNS, and SSL/TLS across 3 daily production services."
+                ],
+                "id": [
+                    "Membangun CRM Laravel dan pelacakan proyek real-time bagi 50+ klien aktif serta manajemen tugas RBAC dengan indikator SLA.",
+                    "Mengawasi perombakan geosantaraindo.com, portal SEO WordPress, dan pipeline lead LLM + n8n + PostgreSQL (respons jam ke detik).",
+                    "Mengelola VPS DigitalOcean & IDCloudHost, Nginx, Cloudflare DNS, dan SSL/TLS untuk 3 layanan produksi harian."
+                ]
+            },
+            "tags": [
+                "Laravel",
+                "MySQL",
+                "PostgreSQL",
+                "WordPress",
+                "n8n",
+                "LLM",
+                "Nginx",
+                "Cloudflare"
+            ]
+        },
+        {
+            "date": {
+                "en": "2022 – Present",
+                "id": "2022 – Sekarang"
+            },
+            "role": {
+                "en": "Fullstack & AI Web Developer (Part-Time)",
+                "id": "Fullstack & AI Web Developer (Paruh Waktu)"
+            },
+            "company": "Freelance",
+            "summary": {
+                "en": "Deliver custom SaaS tools, WhatsApp API automation, real-time restaurant POS systems, and deep learning web classifiers for SME clients.",
+                "id": "Mengembangkan aplikasi custom, automasi WhatsApp API, POS restoran real-time, serta klasifikasi citra AI untuk klien UMKM dan institusi."
+            },
+            "highlights": {
+                "en": [
+                    "Built dynamic form platform (9 input types) with GoWA multi-device WhatsApp API, printable QR codes, and Excel export.",
+                    "Developed QR table-ordering POS with real-time WebSocket + Redis kitchen dashboard, stock deduction, and ESC/POS printing.",
+                    "Trained EfficientNetV2S beef freshness (98% accuracy) & Xception retinopathy classifiers with Python/TensorFlow plus 2 café websites."
+                ],
+                "id": [
+                    "Membangun platform form dinamis (9 tipe input) dengan WhatsApp API GoWA multi-device, QR cetak, dan ekspor Excel.",
+                    "Mengembangkan POS restoran QR dengan dashboard real-time (WebSocket & Redis), pengurangan stok bahan, dan cetak struk ESC/POS.",
+                    "Melatih model klasifikasi daging EfficientNetV2S (akurasi 98%) & retinopati Xception serta membangun website 2 kafe lokal."
+                ]
+            },
+            "tags": [
+                "Laravel",
+                "GoWA API",
+                "WebSocket",
+                "Redis",
+                "Python",
+                "TensorFlow",
+                "Keras",
+                "WordPress"
+            ]
+        },
+        {
+            "date": {
+                "en": "January 2021 – June 2021",
+                "id": "Januari 2021 – Juni 2021"
+            },
+            "role": {
+                "en": "Fullstack Web Developer (Intern)",
+                "id": "Fullstack Web Developer (Magang)"
+            },
+            "company": "PERGATSI DIY",
+            "summary": {
+                "en": "Built fullstack web system and REST APIs synchronizing member, athlete, and referee registries across regional sport associations.",
+                "id": "Membangun sistem web fullstack dan REST API untuk sinkronisasi otomatis data anggota, atlet, dan wasit lintas situs regional."
+            },
+            "highlights": {
+                "en": [
+                    "Engineered Laravel REST APIs and CMS synchronizing athlete, referee, and member records across PERGATSI Sleman and DIY."
+                ],
+                "id": [
+                    "Membangun REST API dan CMS Laravel yang menyinkronkan data atlet, wasit, dan anggota otomatis antara 2 situs regional (Sleman & DIY)."
+                ]
+            },
+            "tags": [
+                "PHP",
+                "Laravel",
+                "PostgreSQL",
+                "REST API",
+                "Bootstrap",
+                "JavaScript"
+            ]
+        }
     ]
 }
